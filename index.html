@@ -8,12 +8,12 @@
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body {
     width: 100%; height: 100%; overflow: hidden;
-    background: #0f1416; font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #0d1114; font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
     display: flex; align-items: center; justify-content: center;
   }
   #rotateTip {
     display: none; position: fixed; inset: 0; z-index: 9999;
-    background: #0f1416; color: #f5ecd7;
+    background: #0d1114; color: #f5ecd7;
     flex-direction: column; align-items: center; justify-content: center;
     font-size: 20px; gap: 12px;
   }
@@ -25,7 +25,7 @@
     max-width: 177.78vh;
     max-height: 56.25vw;
     background: #f7f2e4;
-    border: 3px solid #4a3f35;
+    border: 2px solid #4a3f35;
     overflow: hidden;
     color: #2b241e;
     box-shadow: 0 0 40px rgba(0,0,0,.7);
@@ -33,25 +33,22 @@
   .screen { position: absolute; inset: 0; display: none; background: #f7f2e4; }
   .screen.active { display: block; }
 
-  /* ========== 主页（图1修改版：游戏名在开始游戏上，角色在继续游戏下） ========== */
+  /* ========== 主页 ========== */
   #screen-home { background: radial-gradient(circle at 50% 45%, #fbf8ef 0%, #ece2cc 100%); }
   .home-author { position: absolute; top: 18px; left: 22px; font-size: clamp(13px, 2vw, 18px); color: #5a4c3c; letter-spacing: 2px; }
   .home-center {
     position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    display: flex; flex-direction: column; align-items: center; gap: 16px;
-    width: 80%;
+    display: flex; flex-direction: column; align-items: center; gap: 14px; width: 80%;
   }
   .home-title {
     font-size: clamp(28px, 5vw, 52px); font-weight: 900; letter-spacing: 6px;
-    color: #2b241e; text-shadow: 2px 3px 0 rgba(0,0,0,.12); margin-bottom: 8px;
-    text-align: center;
+    color: #2b241e; text-shadow: 2px 3px 0 rgba(0,0,0,.12); margin-bottom: 6px; text-align: center;
   }
   .home-btn {
-    width: min(260px, 60%); padding: 12px 20px;
-    font-size: clamp(16px, 2.6vw, 24px); font-weight: bold;
+    width: min(240px, 56%); padding: 11px 18px;
+    font-size: clamp(15px, 2.4vw, 22px); font-weight: bold;
     background: #fff9ea; border: 2.5px solid #4a3f35; border-radius: 8px;
     box-shadow: 4px 4px 0 #4a3f35; cursor: pointer; color: #2b241e;
-    transition: transform .08s;
   }
   .home-btn:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 #4a3f35; }
   .home-fullscreen {
@@ -63,16 +60,13 @@
   /* ========== 通用返回 ========== */
   .back-btn {
     position: absolute; top: 14px; right: 18px;
-    width: 42px; height: 42px; border: 2px solid #4a3f35; border-radius: 50%;
+    width: 40px; height: 40px; border: 2px solid #4a3f35; border-radius: 50%;
     background: #fff9ea; display: flex; align-items: center; justify-content: center;
-    font-size: 22px; font-weight: bold; cursor: pointer; z-index: 10;
+    font-size: 20px; font-weight: bold; cursor: pointer; z-index: 10;
   }
 
   /* ========== 角色详情 ========== */
-  .detail-tabs {
-    position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
-    display: flex; gap: 18px;
-  }
+  .detail-tabs { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 18px; }
   .detail-tabs span {
     padding: 6px 18px; font-size: clamp(14px, 2.2vw, 20px);
     border: 2px solid #4a3f35; border-radius: 6px; background: #efe5cf; cursor: pointer;
@@ -80,9 +74,8 @@
   .detail-tabs span.active { background: #4a3f35; color: #fff9ea; }
   .detail-avatar {
     position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%);
-    width: 42%; height: 46%; border: 2.5px dashed #6b5c4b; border-radius: 8px;
-    background: #fffdf7;
-    display: flex; align-items: center; justify-content: center;
+    width: 42%; height: 44%; border: 2.5px dashed #6b5c4b; border-radius: 8px;
+    background: #fffdf7; display: flex; align-items: center; justify-content: center;
     font-size: clamp(14px, 2.4vw, 22px); color: #8a7965; overflow: hidden;
   }
   .detail-avatar img { max-width: 100%; max-height: 100%; object-fit: contain; }
@@ -95,13 +88,12 @@
 
   /* ========== 选角色 3x3 ========== */
   .select-header {
-    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
-    font-size: clamp(12px, 1.8vw, 16px); color: #6b5c4b;
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    font-size: clamp(11px, 1.6vw, 15px); color: #6b5c4b;
   }
   .char-grid {
     position: absolute; inset: 8% 10% 6% 10%;
-    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
-    gap: 10px;
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 10px;
   }
   .char-cell {
     border: 2px solid #4a3f35; border-radius: 8px; background: #fffdf7;
@@ -112,19 +104,13 @@
   .char-cell.empty { border-style: dashed; color: #a99b88; cursor: default; background: #f6f0e2; }
   .char-cell img { width: 78%; height: 78%; object-fit: contain; pointer-events: none; }
   .char-cell .name-tag {
-    position: absolute; bottom: 4px; background: rgba(255,249,234,.9);
+    position: absolute; bottom: 4px; background: rgba(255,249,234,.92);
     padding: 1px 8px; border-radius: 4px; border: 1px solid #4a3f35; font-weight: bold;
   }
 
   /* ========== 存档选择 ========== */
-  .saves-title {
-    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
-    font-size: clamp(16px, 2.5vw, 24px); font-weight: bold;
-  }
-  .saves-list {
-    position: absolute; left: 10%; right: 10%; top: 18%; bottom: 8%;
-    display: flex; flex-direction: column; gap: 12px;
-  }
+  .saves-title { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); font-size: clamp(16px, 2.5vw, 24px); font-weight: bold; }
+  .saves-list { position: absolute; left: 10%; right: 10%; top: 18%; bottom: 8%; display: flex; flex-direction: column; gap: 12px; }
   .save-slot {
     flex: 1; border: 2px solid #4a3f35; border-radius: 8px; background: #fffdf7;
     padding: 8px 16px; display: flex; align-items: center; justify-content: space-between;
@@ -137,93 +123,88 @@
   }
   .save-slot button.del { background: #f5d5d0; }
 
-  /* ========== 游戏内（图3风格） ========== */
-  #screen-game { background: #0c1f28; }
+  /* ========== 游戏内 ========== */
+  #screen-game { background: #121b20; }
   #gameCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
   .hud {
-    position: absolute; top: 10px; left: 12px;
-    display: flex; flex-direction: column; gap: 5px;
-    color: #fff; font-size: clamp(11px, 1.5vw, 15px);
+    position: absolute; top: 8px; left: 10px;
+    display: flex; flex-direction: column; gap: 4px;
+    color: #fff; font-size: clamp(10px, 1.4vw, 14px);
     text-shadow: 0 1px 3px #000; pointer-events: none; z-index: 4;
   }
   .hud-panel {
-    background: rgba(25, 32, 36, .78); border: 2px solid #8c6d46;
-    border-radius: 6px; padding: 6px 10px; display: flex; flex-direction: column; gap: 4px;
+    background: rgba(20, 26, 30, .8); border: 1.5px solid #8c6d46;
+    border-radius: 6px; padding: 5px 9px; display: flex; flex-direction: column; gap: 3px;
   }
-  .hud-bars { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .bar { height: 12px; border: 1.5px solid #222; border-radius: 3px; background: #444; overflow: hidden; width: 90px; }
+  .hud-bars { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .bar { height: 10px; border: 1px solid #222; border-radius: 2px; background: #444; overflow: hidden; width: 76px; }
   .bar > i { display: block; height: 100%; }
   .hp-bar > i { background: #e74c3c; }
   .shield-bar > i { background: #95a5a6; }
   .energy-bar > i { background: #5dade2; }
 
   .pause-btn {
-    position: absolute; top: 10px; right: 12px;
-    width: 42px; height: 42px; border-radius: 8px;
-    border: 2px solid #8c6d46; background: rgba(40, 35, 30, .85); color: #f5d799;
-    font-size: 16px; font-weight: bold; cursor: pointer; z-index: 6;
+    position: absolute; top: 8px; right: 10px;
+    width: 38px; height: 38px; border-radius: 8px;
+    border: 2px solid #8c6d46; background: rgba(40, 35, 30, .88); color: #f5d799;
+    font-size: 14px; font-weight: bold; cursor: pointer; z-index: 6;
   }
   #minimap {
-    position: absolute; top: 60px; right: 12px;
-    width: 130px; height: 130px;
-    background: rgba(10, 15, 18, .65); border: 2px solid rgba(140,109,70,.7);
+    position: absolute; top: 52px; right: 10px;
+    width: 112px; height: 112px;
+    background: rgba(10, 15, 18, .68); border: 1.5px solid rgba(140,109,70,.7);
     border-radius: 6px; z-index: 5; pointer-events: none;
   }
 
+  /* 摇杆与按钮按屏幕短边自适应缩小 */
   .touch-controls { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
   .joystick-area {
-    position: absolute; left: 5%; bottom: 8%;
-    width: 26vw; max-width: 165px; aspect-ratio: 1;
-    border: 2px solid rgba(255,255,255,.4); border-radius: 50%;
-    background: rgba(30,40,46,.45); pointer-events: auto; touch-action: none;
+    position: absolute; left: 3.5%; bottom: 5%;
+    width: min(17vmin, 130px); height: min(17vmin, 130px);
+    border: 2px solid rgba(255,255,255,.38); border-radius: 50%;
+    background: rgba(30,40,46,.42); pointer-events: auto; touch-action: none;
   }
   .joystick-knob {
     position: absolute; left: 50%; top: 50%;
-    width: 42%; aspect-ratio: 1; transform: translate(-50%, -50%);
+    width: 42%; height: 42%; transform: translate(-50%, -50%);
     background: rgba(255,255,255,.65); border-radius: 50%; pointer-events: none;
   }
   .action-btns {
-    position: absolute; right: 4%; bottom: 7%;
-    display: flex; gap: 12px; align-items: flex-end; pointer-events: auto;
+    position: absolute; right: 3%; bottom: 4.5%;
+    display: flex; gap: 8px; align-items: flex-end; pointer-events: auto;
   }
   .action-btn {
-    width: 14vw; max-width: 84px; aspect-ratio: 1; border-radius: 50%;
-    border: 2.5px solid #eee; background: rgba(30, 40, 46, .72); color: #fff;
-    font-size: clamp(12px, 1.8vw, 16px); font-weight: bold;
+    width: min(13vmin, 96px); height: min(13vmin, 96px); border-radius: 50%;
+    border: 2px solid #eee; background: rgba(30, 40, 46, .74); color: #fff;
+    font-size: clamp(11px, 1.6vmin, 15px); font-weight: bold;
     display: flex; align-items: center; justify-content: center;
     touch-action: none; cursor: pointer;
   }
-  .action-btn.skill { background: rgba(55, 100, 145, .82); }
-  .action-btn.attack { width: 16vw; max-width: 96px; }
+  .action-btn.skill { background: rgba(55, 100, 145, .85); }
+  .action-btn.attack { width: min(14.5vmin, 108px); height: min(14.5vmin, 108px); background: rgba(120, 45, 45, .85); }
 
-  #pauseModal {
-    position: absolute; inset: 0; background: rgba(0,0,0,.68);
-    display: none; align-items: center; justify-content: center; z-index: 20;
-  }
+  #pauseModal { position: absolute; inset: 0; background: rgba(0,0,0,.68); display: none; align-items: center; justify-content: center; z-index: 20; }
   #pauseModal.active { display: flex; }
   .pause-box {
-    width: min(360px, 75%); background: #f7f2e4; border: 3px solid #4a3f35;
-    border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 14px;
+    width: min(340px, 72%); background: #f7f2e4; border: 3px solid #4a3f35;
+    border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px;
   }
-  .pause-box h3 { text-align: center; font-size: 20px; }
+  .pause-box h3 { text-align: center; font-size: 19px; }
   .pause-box button {
-    padding: 10px; font-size: 16px; font-weight: bold;
+    padding: 10px; font-size: 15px; font-weight: bold;
     border: 2px solid #4a3f35; border-radius: 6px; background: #fff9ea; cursor: pointer;
   }
 
-  #resultModal {
-    position: absolute; inset: 0; background: rgba(0,0,0,.78);
-    display: none; align-items: center; justify-content: center; z-index: 30;
-  }
+  #resultModal { position: absolute; inset: 0; background: rgba(0,0,0,.78); display: none; align-items: center; justify-content: center; z-index: 30; }
   #resultModal.active { display: flex; }
   .result-box {
-    width: min(420px, 82%); background: #f7f2e4; border: 3px solid #4a3f35;
-    border-radius: 10px; padding: 26px; text-align: center;
-    display: flex; flex-direction: column; gap: 16px;
+    width: min(400px, 80%); background: #f7f2e4; border: 3px solid #4a3f35;
+    border-radius: 10px; padding: 24px; text-align: center;
+    display: flex; flex-direction: column; gap: 14px;
   }
   .result-box button {
-    padding: 10px 20px; font-size: 17px; font-weight: bold;
+    padding: 10px 20px; font-size: 16px; font-weight: bold;
     border: 2px solid #4a3f35; border-radius: 6px; background: #fff9ea; cursor: pointer;
   }
 </style>
@@ -236,7 +217,7 @@
 </div>
 
 <div id="app">
-  <!-- ============ 主页（图1修正） ============ -->
+  <!-- 主页 -->
   <div id="screen-home" class="screen active">
     <div class="home-author">作者：洛霓裳</div>
     <div class="home-center">
@@ -248,7 +229,7 @@
     <div class="home-fullscreen" onclick="toggleFullscreen()">全屏</div>
   </div>
 
-  <!-- ============ 角色详情 ============ -->
+  <!-- 角色详情 -->
   <div id="screen-role-detail" class="screen">
     <div class="back-btn" onclick="showScreen('screen-home')">←</div>
     <div class="detail-tabs" id="detailTabs">
@@ -260,21 +241,21 @@
     <div class="detail-skill" id="detailSkillBox"></div>
   </div>
 
-  <!-- ============ 选角色（选完直接进游戏） ============ -->
+  <!-- 选角色 -->
   <div id="screen-char-select" class="screen">
     <div class="back-btn" onclick="showScreen('screen-home')">←</div>
-    <div class="select-header">点击角色立绘直接开始游戏（方框预留立绘，9格中前3个启用）</div>
+    <div class="select-header">点击角色直接开始游戏（3×3格前3个启用）</div>
     <div class="char-grid" id="charGrid"></div>
   </div>
 
-  <!-- ============ 存档选择 ============ -->
+  <!-- 存档选择 -->
   <div id="screen-saves" class="screen">
     <div class="back-btn" onclick="showScreen('screen-home')">←</div>
     <div class="saves-title">选择存档（最多3个）</div>
     <div class="saves-list" id="savesList"></div>
   </div>
 
-  <!-- ============ 游戏内 ============ -->
+  <!-- 游戏内 -->
   <div id="screen-game" class="screen">
     <canvas id="gameCanvas"></canvas>
     <div class="hud" id="hud"></div>
@@ -312,7 +293,7 @@
 
 <script>
 /* =========================================================
-   一、角色配置与图片资源（读取仓库已有立绘，缺图自动占位）
+   一、角色配置（1:1 元气骑士）
    ========================================================= */
 const ROLES = {
   '剑修': {
@@ -320,9 +301,9 @@ const ROLES = {
     hp: 6, shield: 5, energy: 180,
     speed: 210, damage: 4, attackInterval: 0.32, energyCost: 1,
     bulletSpeed: 560, critRate: 0.05,
-    skillName: '万剑诀（双持/火力全开）',
-    skillDesc: '对应元气骑士【骑士】。生命6 / 护盾5 / 能量180。技能开启后8秒内攻速翻倍并同时射出双发剑气，冷却10秒。',
-    skillCooldown: 10, skillDuration: 8,
+    skillName: '双持（元气骑士·骑士）',
+    skillDesc: '对应骑士。生命6/护盾5/能量180。技能开启后5秒内双持当前武器同时发射双发剑气，冷却8秒，技能不耗蓝。',
+    skillCooldown: 8, skillDuration: 5,
     playerImg: 'player_sword.png', portraitImg: 'portrait_sword.png'
   },
   '法修': {
@@ -330,9 +311,9 @@ const ROLES = {
     hp: 4, shield: 4, energy: 260,
     speed: 200, damage: 4, attackInterval: 0.42, energyCost: 1,
     bulletSpeed: 500, critRate: 0.05,
-    skillName: '五雷正法（奥术闪电）',
-    skillDesc: '对应元气骑士【法师】。生命4 / 护盾4 / 能量260。技能释放连锁闪电，对最多3个敌人造成8点伤害并眩晕2.5秒，冷却8秒。',
-    skillCooldown: 8, skillDuration: 0,
+    skillName: '奥术闪电（元气骑士·法师）',
+    skillDesc: '对应法师。生命4/护盾4/能量260。瞬发连锁闪电，对最多3个敌人造成8点伤害并眩晕2秒，冷却5秒，技能不耗蓝。',
+    skillCooldown: 5, skillDuration: 0,
     playerImg: 'player_mage.png', portraitImg: 'portrait_mage.png'
   },
   '弓箭': {
@@ -340,14 +321,13 @@ const ROLES = {
     hp: 6, shield: 5, energy: 200,
     speed: 215, damage: 5, attackInterval: 0.38, energyCost: 1,
     bulletSpeed: 650, critRate: 0.10,
-    skillName: '穿云连珠箭（专注射击）',
-    skillDesc: '对应元气骑士【精灵】。生命6 / 护盾5 / 能量200。技能开启后6秒内射速加快、箭矢穿透且暴击率提升，冷却10秒。',
-    skillCooldown: 10, skillDuration: 6,
+    skillName: '专注射击（元气骑士·精灵）',
+    skillDesc: '对应精灵。生命6/护盾5/能量200。短蓄力射出强力穿透箭（高暴击高伤害并穿透2个敌人），冷却7秒，技能不耗蓝。',
+    skillCooldown: 7, skillDuration: 0,
     playerImg: 'player_archer.png', portraitImg: 'portrait_archer.png'
   }
 };
 
-// 图片缓存
 const IMG_CACHE = {};
 function getImg(src) {
   if (!src) return null;
@@ -360,13 +340,12 @@ function getImg(src) {
   }
   return IMG_CACHE[src];
 }
-// 预加载
 Object.values(ROLES).forEach(r => { getImg(r.playerImg); getImg(r.portraitImg); });
 
 /* =========================================================
-   二、存档系统（最多3档，含地牢种子与房间状态）
+   二、存档（最多3档，保存地图、掩体破坏状态、房间敌人）
    ========================================================= */
-const SAVE_KEY = 'xiuxian_soulknight_saves_v2';
+const SAVE_KEY = 'xiuxian_soulknight_saves_v3';
 function getSaves() {
   try {
     const data = JSON.parse(localStorage.getItem(SAVE_KEY));
@@ -387,15 +366,10 @@ function showScreen(id) {
   if (id === 'screen-char-select') renderCharGrid();
   if (id === 'screen-saves') renderSavesList();
 }
-
 function toggleFullscreen() {
-  if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
-  } else {
-    document.exitFullscreen && document.exitFullscreen();
-  }
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+  else document.exitFullscreen && document.exitFullscreen();
 }
-
 function switchRoleDetail(name, el) {
   document.querySelectorAll('#detailTabs span').forEach(s => s.classList.remove('active'));
   if (el) el.classList.add('active');
@@ -408,7 +382,6 @@ function switchRoleDetail(name, el) {
      生命：${r.hp}　护盾：${r.shield}　能量：${r.energy}<br>
      技能：${r.skillName}<br>${r.skillDesc}`;
 }
-
 function renderCharGrid() {
   const grid = document.getElementById('charGrid');
   grid.innerHTML = '';
@@ -419,8 +392,7 @@ function renderCharGrid() {
       const name = names[i];
       const r = ROLES[name];
       div.className = 'char-cell';
-      div.innerHTML = `<img src="${r.portraitImg}" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<div style=&quot;font-size:14px;color:#8a7965&quot;>立绘预留</div>')"><span class="name-tag">${name}</span>`;
-      // 点击直接进游戏
+      div.innerHTML = `<img src="${r.portraitImg}" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<div style=&quot;font-size:13px;color:#8a7965&quot;>立绘预留</div>')"><span class="name-tag">${name}</span>`;
       div.onclick = () => startNewGame(name);
     } else {
       div.className = 'char-cell empty';
@@ -430,9 +402,7 @@ function renderCharGrid() {
   }
 }
 
-/* =========================================================
-   四、存档界面
-   ========================================================= */
+/* 存档列表 */
 function openSaveList() { showScreen('screen-saves'); }
 function renderSavesList() {
   const saves = getSaves();
@@ -445,7 +415,7 @@ function renderSavesList() {
       div.innerHTML = `<span>存档 ${idx + 1}：空</span>`;
     } else {
       div.innerHTML = `
-        <span>存档 ${idx + 1}：${slot.charName} | 第${slot.chapter}章 房间(${slot.roomGx},${slot.roomGy}) | 血${slot.hp} 盾${slot.shield} 能${slot.energy} 金币${slot.coins}</span>
+        <span>存档 ${idx + 1}：${slot.charName} | 第${slot.chapter}章 房间(${slot.curGx},${slot.curGy}) | 血${slot.hp} 盾${slot.shield} 能${slot.energy} 金币${slot.coins}</span>
         <span class="actions">
           <button onclick="loadSlot(${idx})">进入</button>
           <button class="del" onclick="deleteSlot(${idx})">删除</button>
@@ -454,9 +424,7 @@ function renderSavesList() {
     box.appendChild(div);
   });
 }
-function deleteSlot(idx) {
-  const saves = getSaves(); saves[idx] = null; setSaves(saves); renderSavesList();
-}
+function deleteSlot(idx) { const saves = getSaves(); saves[idx] = null; setSaves(saves); renderSavesList(); }
 function loadSlot(idx) {
   const saves = getSaves(); const slot = saves[idx];
   if (!slot) return;
@@ -465,11 +433,15 @@ function loadSlot(idx) {
 }
 
 /* =========================================================
-   五、地牢与多房间核心（元气骑士式）
+   四、地牢生成（连续坐标系 + 实际走廊 + 掩体）
    ========================================================= */
-const ROOM_W = 900;
+const ROOM_W = 840;
 const ROOM_H = 540;
-const WALL = 56; // 墙体厚度
+const WALL = 46;
+const CORRIDOR_LEN = 180;
+const CORRIDOR_W = 120;
+const CELL_W = ROOM_W + CORRIDOR_LEN;
+const CELL_H = ROOM_H + CORRIDOR_LEN;
 
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
@@ -484,13 +456,12 @@ function resizeCanvas() {
   ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
   CW = rect.width; CH = rect.height;
 
-  miniCanvas.width = 130 * devicePixelRatio;
-  miniCanvas.height = 130 * devicePixelRatio;
+  miniCanvas.width = 112 * devicePixelRatio;
+  miniCanvas.height = 112 * devicePixelRatio;
   miniCtx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
 }
 window.addEventListener('resize', resizeCanvas);
 
-/* 可复现随机数 */
 function mulberry32(seed) {
   let a = seed >>> 0;
   return function() {
@@ -501,6 +472,7 @@ function mulberry32(seed) {
   };
 }
 function randIntRng(rng, a, b) { return Math.floor(rng() * (b - a + 1)) + a; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
 let game = null;
 let lastTime = 0;
@@ -518,16 +490,15 @@ window.addEventListener('keydown', e => {
 });
 window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
 
-/* 摇杆 */
 (function setupJoystick() {
   const area = document.getElementById('joystickArea');
   const knob = document.getElementById('joystickKnob');
-  let active = false, centerX = 0, centerY = 0, maxR = 50;
+  let active = false, centerX = 0, centerY = 0, maxR = 40;
   function start(e) {
     const t = e.touches ? e.touches[0] : e;
     const r = area.getBoundingClientRect();
     centerX = r.left + r.width / 2; centerY = r.top + r.height / 2;
-    maxR = r.width * 0.35; active = true; move(e);
+    maxR = r.width * 0.34; active = true; move(e);
   }
   function move(e) {
     if (!active) return;
@@ -562,18 +533,22 @@ skillBtn.addEventListener('touchstart', e => { if (game) triggerSkill(); e.preve
 skillBtn.addEventListener('mousedown', () => { if (game) triggerSkill(); });
 
 /* =========================================================
-   地牢生成（多房间 + 走廊连接 + 小地图）
+   五、房间坐标与生成（含掩体）
    ========================================================= */
+function roomOrigin(r) {
+  return { x: r.gx * CELL_W, y: r.gy * CELL_H };
+}
+
 function generateDungeon(seed, chapter) {
   const rng = mulberry32(seed);
   const gridSize = 6;
-  const targetCount = 7 + Math.min(chapter, 3) * 2; // 9~13个房间
+  const targetCount = 8 + Math.min(chapter, 3) * 2;
   const rooms = {};
   const keyOf = (x, y) => `${x},${y}`;
 
   const startX = 2, startY = 2;
   rooms[keyOf(startX, startY)] = {
-    gx: startX, gy: startY, type: 'start', cleared: true, visited: true, chestOpened: false
+    gx: startX, gy: startY, type: 'start', cleared: true, visited: true, enemies: [], pickups: [], covers: []
   };
 
   const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
@@ -591,7 +566,8 @@ function generateDungeon(seed, chapter) {
       const k = keyOf(nx, ny);
       if (rooms[k]) continue;
       rooms[k] = {
-        gx: nx, gy: ny, type: 'battle', cleared: false, visited: false, chestOpened: false
+        gx: nx, gy: ny, type: 'battle', cleared: false, visited: false,
+        enemies: [], pickups: [], covers: []
       };
       frontier.push({ x: nx, y: ny });
       count++;
@@ -601,7 +577,6 @@ function generateDungeon(seed, chapter) {
     if (!added) frontier.splice(idx, 1);
   }
 
-  // 计算最远房间作为传送门/Boss房
   let farthestKey = keyOf(startX, startY), maxDist = -1;
   for (const k in rooms) {
     const r = rooms[k];
@@ -611,18 +586,26 @@ function generateDungeon(seed, chapter) {
   }
   rooms[farthestKey].type = 'portal';
 
-  // 随机把一个分支设为宝箱房
   const nonSpecial = Object.values(rooms).filter(r => r.type === 'battle');
   if (nonSpecial.length > 0) {
     nonSpecial[Math.floor(rng() * nonSpecial.length)].type = 'chest';
   }
 
-  // 生成每个房间的敌人/宝箱状态
+  // 邻接
+  const neighbors = {};
   for (const k in rooms) {
     const r = rooms[k];
-    r.enemies = [];
-    r.pickups = [];
-    r.chestOpened = false;
+    neighbors[k] = [];
+    for (const [dx, dy] of dirs) {
+      const nk = keyOf(r.gx + dx, r.gy + dy);
+      if (rooms[nk]) neighbors[k].push({ dir: [dx, dy], key: nk });
+    }
+  }
+
+  // 初始化每个房间的掩体、宝箱、敌人
+  for (const k in rooms) {
+    const r = rooms[k];
+    r.covers = generateCovers(r, rng);
     if (r.type === 'battle' || r.type === 'portal') {
       spawnRoomEnemies(r, chapter, rng, r.type === 'portal');
     } else if (r.type === 'chest') {
@@ -634,48 +617,118 @@ function generateDungeon(seed, chapter) {
     }
   }
 
-  // 邻接关系
-  const neighbors = {};
-  for (const k in rooms) {
-    const r = rooms[k];
-    neighbors[k] = [];
-    for (const [dx, dy] of dirs) {
-      const nk = keyOf(r.gx + dx, r.gy + dy);
-      if (rooms[nk]) neighbors[k].push({ dir: [dx, dy], key: nk });
-    }
-  }
-
   return { gridSize, rooms, neighbors, startKey: keyOf(startX, startY), seed };
 }
 
-function spawnRoomEnemies(room, chapter, rng, isPortalRoom) {
-  const isBoss = isPortalRoom;
-  if (isBoss) {
+/* 生成掩体：木箱/石柱，避开四门通道 */
+function generateCovers(room, rng) {
+  const covers = [];
+  const count = room.type === 'start' ? 0 : randIntRng(rng, 2, 5);
+  const cx = ROOM_W / 2, cy = ROOM_H / 2;
+  const safeDoorW = 110;
+
+  let attempts = 0;
+  while (covers.length < count && attempts < 60) {
+    attempts++;
+    const isStone = rng() < 0.45;
+    const w = isStone ? 48 : 42;
+    const h = isStone ? 48 : 42;
+    const x = WALL + 80 + rng() * (ROOM_W - WALL * 2 - 160);
+    const y = WALL + 80 + rng() * (ROOM_H - WALL * 2 - 160);
+
+    // 避开中央出生点和四门通道
+    if (Math.hypot(x - cx, y - cy) < 95) continue;
+    if (y > cy - safeDoorW && y < cy + safeDoorW && (x < WALL + 140 || x > ROOM_W - WALL - 140)) continue;
+    if (x > cx - safeDoorW && x < cx + safeDoorW && (y < WALL + 140 || y > ROOM_H - WALL - 140)) continue;
+
+    let overlap = false;
+    for (const c of covers) {
+      if (Math.abs(x - c.x) < 70 && Math.abs(y - c.y) < 70) { overlap = true; break; }
+    }
+    if (overlap) continue;
+
+    covers.push({
+      x, y, w, h, type: isStone ? 'stone' : 'crate',
+      hp: isStone ? 20 : 8, maxHp: isStone ? 20 : 8, dead: false
+    });
+  }
+  return covers;
+}
+
+function spawnRoomEnemies(room, chapter, rng, isBossRoom) {
+  room.enemies = [];
+  if (isBossRoom) {
     const bossHpMap = { 1: 500, 2: 900, 3: 1400 };
     const bossDmgMap = { 1: 2, 2: 3, 3: 4 };
     const hp = bossHpMap[chapter] || 500;
     room.enemies.push({
-      x: ROOM_W / 2, y: ROOM_H * 0.35, r: 34,
+      x: ROOM_W / 2, y: ROOM_H * 0.32, r: 32,
       hp, maxHp: hp, damage: bossDmgMap[chapter] || 2,
-      speed: 70, isBoss: true, shootTimer: 1.2, stun: 0, hitFlash: 0,
-      vx: 0, vy: 0
+      speed: 68, ai: 'boss', isBoss: true,
+      shootTimer: 1.1, chargeTimer: 3.5, charging: 0, chargeVx: 0, chargeVy: 0,
+      stun: 0, hitFlash: 0
     });
-  } else {
-    const count = 3 + Math.min(chapter + 1, 4);
-    const hpRange = chapter === 1 ? [8, 16] : chapter === 2 ? [16, 28] : [24, 40];
-    const dmgRange = chapter === 1 ? [1, 2] : chapter === 2 ? [2, 3] : [3, 4];
-    for (let i = 0; i < count; i++) {
-      const hp = randIntRng(rng, hpRange[0], hpRange[1]);
-      room.enemies.push({
-        x: WALL + 80 + rng() * (ROOM_W - WALL * 2 - 160),
-        y: WALL + 80 + rng() * (ROOM_H - WALL * 2 - 160),
-        r: 16, hp, maxHp: hp,
-        damage: randIntRng(rng, dmgRange[0], dmgRange[1]),
-        speed: randIntRng(rng, 75, 115),
-        isBoss: false,
-        shootTimer: rng() * 1.4 + 0.8,
-        stun: 0, hitFlash: 0
-      });
+    return;
+  }
+
+  const count = 3 + Math.min(chapter + 1, 4);
+  const hpRange = chapter === 1 ? [8, 16] : chapter === 2 ? [16, 28] : [24, 40];
+  const dmgRange = chapter === 1 ? [1, 2] : chapter === 2 ? [2, 3] : [3, 4];
+  const aiTypes = ['melee', 'ranged', 'spread', 'charger'];
+
+  for (let i = 0; i < count; i++) {
+    const hp = randIntRng(rng, hpRange[0], hpRange[1]);
+    const ai = aiTypes[Math.floor(rng() * aiTypes.length)];
+    room.enemies.push({
+      x: WALL + 90 + rng() * (ROOM_W - WALL * 2 - 180),
+      y: WALL + 90 + rng() * (ROOM_H - WALL * 2 - 180),
+      r: ai === 'charger' ? 18 : 15,
+      hp, maxHp: hp,
+      damage: randIntRng(rng, dmgRange[0], dmgRange[1]),
+      speed: ai === 'melee' ? 105 : ai === 'charger' ? 95 : 82,
+      ai, isBoss: false,
+      shootTimer: rng() * 1.4 + 0.8,
+      chargeTimer: rng() * 2 + 1.5,
+      charging: 0, chargeVx: 0, chargeVy: 0,
+      stun: 0, hitFlash: 0
+    });
+  }
+}
+
+/* 状态序列化 */
+function serializeRoomStates(dungeon) {
+  const out = {};
+  for (const k in dungeon.rooms) {
+    const r = dungeon.rooms[k];
+    out[k] = {
+      cleared: r.cleared,
+      visited: r.visited,
+      chestOpened: r.chest ? !!r.chest.opened : false,
+      covers: r.covers ? r.covers.map(c => ({ x: c.x, y: c.y, w: c.w, h: c.h, type: c.type, hp: c.hp, maxHp: c.maxHp, dead: c.dead })) : [],
+      enemies: r.enemies ? r.enemies.map(e => ({
+        x: e.x, y: e.y, r: e.r, hp: e.hp, maxHp: e.maxHp, damage: e.damage,
+        speed: e.speed, ai: e.ai, isBoss: e.isBoss
+      })) : []
+    };
+  }
+  return out;
+}
+function applyRoomStates(dungeon, states) {
+  if (!states) return;
+  for (const k in dungeon.rooms) {
+    const r = dungeon.rooms[k];
+    const st = states[k];
+    if (!st) continue;
+    r.cleared = st.cleared;
+    r.visited = st.visited;
+    if (r.chest) r.chest.opened = !!st.chestOpened;
+    if (st.covers) r.covers = st.covers;
+    if (st.enemies && st.enemies.length > 0) {
+      r.enemies = st.enemies.map(e => ({
+        ...e, shootTimer: 1.0, chargeTimer: 2.0, charging: 0, chargeVx: 0, chargeVy: 0, stun: 0, hitFlash: 0
+      }));
+    } else if (st.cleared) {
+      r.enemies = [];
     }
   }
 }
@@ -692,10 +745,8 @@ function startNewGame(charName) {
   const startRoom = dungeon.rooms[dungeon.startKey];
 
   initGameFromData({
-    charName, chapter,
-    seed,
-    roomGx: startRoom.gx,
-    roomGy: startRoom.gy,
+    charName, chapter, seed,
+    curGx: startRoom.gx, curGy: startRoom.gy,
     roomStates: serializeRoomStates(dungeon),
     hp: cfg.hp, maxHp: cfg.hp,
     shield: cfg.shield, maxShield: cfg.shield,
@@ -704,59 +755,18 @@ function startNewGame(charName) {
   });
 }
 
-function serializeRoomStates(dungeon) {
-  const out = {};
-  for (const k in dungeon.rooms) {
-    const r = dungeon.rooms[k];
-    out[k] = {
-      cleared: r.cleared,
-      visited: r.visited,
-      chestOpened: r.chest ? !!r.chest.opened : false,
-      enemiesAlive: r.enemies ? r.enemies.map(e => ({
-        x: e.x, y: e.y, hp: e.hp, maxHp: e.maxHp, damage: e.damage,
-        speed: e.speed, isBoss: e.isBoss
-      })) : []
-    };
-  }
-  return out;
-}
-
-function applyRoomStates(dungeon, states) {
-  if (!states) return;
-  for (const k in dungeon.rooms) {
-    const r = dungeon.rooms[k];
-    const st = states[k];
-    if (!st) continue;
-    r.cleared = st.cleared;
-    r.visited = st.visited;
-    if (r.chest) r.chest.opened = !!st.chestOpened;
-    if (st.enemiesAlive && st.enemiesAlive.length > 0) {
-      r.enemies = st.enemiesAlive.map(e => ({
-        ...e, r: e.isBoss ? 34 : 16, shootTimer: 1.0, stun: 0, hitFlash: 0
-      }));
-    } else if (st.cleared) {
-      r.enemies = [];
-    }
-  }
-}
-
 function initGameFromData(data) {
   showScreen('screen-game');
   resizeCanvas();
   const cfg = ROLES[data.charName] || ROLES['剑修'];
-
   const dungeon = generateDungeon(data.seed || 12345, data.chapter || 1);
   applyRoomStates(dungeon, data.roomStates);
 
-  const startKey = dungeon.startKey;
-  let curGx = data.roomGx, curGy = data.roomGy;
-  let curKey = `${curGx},${curGy}`;
-  if (!dungeon.rooms[curKey]) {
-    const sr = dungeon.rooms[startKey];
-    curGx = sr.gx; curGy = sr.gy; curKey = startKey;
-  }
+  let curKey = `${data.curGx},${data.curGy}`;
+  if (!dungeon.rooms[curKey]) curKey = dungeon.startKey;
   const curRoom = dungeon.rooms[curKey];
   curRoom.visited = true;
+  const orig = roomOrigin(curRoom);
 
   game = {
     charName: data.charName,
@@ -765,15 +775,16 @@ function initGameFromData(data) {
     seed: data.seed || 12345,
     dungeon,
     curKey,
+    activeRoomKey: curKey,
     hp: data.hp, maxHp: data.maxHp || cfg.hp,
     shield: data.shield, maxShield: data.maxShield || cfg.shield,
     energy: data.energy, maxEnergy: data.maxEnergy || cfg.energy,
     coins: data.coins || 0,
 
     player: {
-      x: curRoom.type === 'start' ? ROOM_W / 2 : ROOM_W / 2,
-      y: curRoom.type === 'start' ? ROOM_H / 2 : ROOM_H - WALL - 36,
-      r: 18,
+      x: orig.x + ROOM_W / 2,
+      y: orig.y + ROOM_H / 2,
+      r: 17,
       invincible: 0,
       lastHitTime: -999,
       attackTimer: 0,
@@ -784,49 +795,163 @@ function initGameFromData(data) {
     bullets: [],
     enemyBullets: [],
     pickups: [],
-    portalActive: false,
-    portalPos: null,
     paused: false,
     over: false,
     time: 0,
-    doorCooldown: 0.5,
-    camX: 0, camY: 0
+    camX: 0, camY: 0,
+    roomBannerTimer: 0
   };
 
-  // 进入房间初始化
-  setupCurrentRoom();
-
+  setupRoomEntities(curKey);
   updateHUD();
   lastTime = performance.now();
   if (rafId) cancelAnimationFrame(rafId);
   rafId = requestAnimationFrame(loop);
 }
 
-function getCurrentRoom() {
-  return game ? game.dungeon.rooms[game.curKey] : null;
+function getRoomByKey(key) { return game ? game.dungeon.rooms[key] : null; }
+function getActiveRoom() { return getRoomByKey(game.activeRoomKey); }
+
+function setupRoomEntities(key) {
+  const g = game;
+  const room = g.dungeon.rooms[key];
+  if (!room) return;
+  g.activeRoomKey = key;
+  room.visited = true;
+  const orig = roomOrigin(room);
+
+  // 将房间敌人、掩体坐标转为世界坐标（如果还是房间局部坐标）
+  if (!room._worldInit) {
+    room._worldInit = true;
+    room.covers.forEach(c => { c.x += orig.x; c.y += orig.y; });
+    room.enemies.forEach(e => { e.x += orig.x; e.y += orig.y; });
+    if (room.chest) { room.chest.x += orig.x; room.chest.y += orig.y; }
+    room.pickups.forEach(p => { p.x += orig.x; p.y += orig.y; });
+  }
 }
 
-function setupCurrentRoom() {
+/* 判断世界坐标点位于哪个房间或走廊 */
+function locatePosition(wx, wy) {
   const g = game;
-  const room = getCurrentRoom();
-  if (!room) return;
-  g.bullets = [];
-  g.enemyBullets = [];
-  g.pickups = [];
-  g.portalActive = false;
-  g.portalPos = null;
-
-  // 从已有敌人恢复，否则重新生成
-  if (!room.enemies) room.enemies = [];
-
-  if (room.type === 'chest' && room.chest) {
-    room.cleared = false;
+  const grid = g.dungeon.gridSize;
+  // 检查房间范围
+  for (const k in g.dungeon.rooms) {
+    const r = g.dungeon.rooms[k];
+    const o = roomOrigin(r);
+    if (wx >= o.x && wx <= o.x + ROOM_W && wy >= o.y && wy <= o.y + ROOM_H) {
+      return { type: 'room', key: k, room: r, orig: o };
+    }
   }
-  if (room.cleared && room.type === 'portal') {
-    // Boss房清完后出现传送门
-    g.portalActive = true;
-    g.portalPos = { x: ROOM_W / 2, y: ROOM_H / 2, r: 36 };
+  return { type: 'corridor' };
+}
+
+/* 判断某点是否被墙/未开门阻挡 */
+function isBlockedAt(wx, wy, radius, forPlayer) {
+  const g = game;
+  const grid = g.dungeon.gridSize;
+
+  // 先判断在哪个房间的局部范围（扩大包含走廊）
+  let inAnyRoom = null;
+  let localX = 0, localY = 0;
+  for (const k in g.dungeon.rooms) {
+    const r = g.dungeon.rooms[k];
+    const o = roomOrigin(r);
+    const lx = wx - o.x, ly = wy - o.y;
+    if (lx >= 0 && lx <= ROOM_W && ly >= 0 && ly <= ROOM_H) {
+      inAnyRoom = { key: k, room: r, orig: o, lx, ly };
+      localX = lx; localY = ly;
+      break;
+    }
   }
+
+  if (inAnyRoom) {
+    const { room, orig } = inAnyRoom;
+    // 房间内墙体边界
+    const halfDoor = CORRIDOR_W / 2;
+    const centerX = ROOM_W / 2, centerY = ROOM_H / 2;
+
+    // 左墙
+    if (localX < WALL) {
+      const inDoor = (localY > centerY - halfDoor && localY < centerY + halfDoor);
+      const nb = (g.dungeon.neighbors[inAnyRoom.key] || []).find(n => n.dir[0] === -1 && n.dir[1] === 0);
+      if (!inDoor || !nb) return true;
+      if (forPlayer && !room.cleared) return true; // 未清房锁门
+    }
+    // 右墙
+    if (localX > ROOM_W - WALL) {
+      const inDoor = (localY > centerY - halfDoor && localY < centerY + halfDoor);
+      const nb = (g.dungeon.neighbors[inAnyRoom.key] || []).find(n => n.dir[0] === 1 && n.dir[1] === 0);
+      if (!inDoor || !nb) return true;
+      if (forPlayer && !room.cleared) return true;
+    }
+    // 上墙
+    if (localY < WALL) {
+      const inDoor = (localX > centerX - halfDoor && localX < centerX + halfDoor);
+      const nb = (g.dungeon.neighbors[inAnyRoom.key] || []).find(n => n.dir[0] === 0 && n.dir[1] === -1);
+      if (!inDoor || !nb) return true;
+      if (forPlayer && !room.cleared) return true;
+    }
+    // 下墙
+    if (localY > ROOM_H - WALL) {
+      const inDoor = (localX > centerX - halfDoor && localX < centerX + halfDoor);
+      const nb = (g.dungeon.neighbors[inAnyRoom.key] || []).find(n => n.dir[0] === 0 && n.dir[1] === 1);
+      if (!inDoor || !nb) return true;
+      if (forPlayer && !room.cleared) return true;
+    }
+
+    // 掩体碰撞
+    for (const c of room.covers) {
+      if (c.dead) continue;
+      if (circleRectCollide(wx, wy, radius, c.x - c.w / 2, c.y - c.h / 2, c.w, c.h)) return true;
+    }
+    return false;
+  }
+
+  // 走廊区域判断
+  // 检查是否在某个房间连接方向的走廊通道内
+  for (const k in g.dungeon.rooms) {
+    const r = g.dungeon.rooms[k];
+    const o = roomOrigin(r);
+    for (const nb of (g.dungeon.neighbors[k] || [])) {
+      const [dx, dy] = nb.dir;
+      if (dx === 1) {
+        const cx0 = o.x + ROOM_W, cy0 = o.y + ROOM_H / 2 - CORRIDOR_W / 2;
+        if (wx >= cx0 && wx <= cx0 + CORRIDOR_LEN && wy >= cy0 && wy <= cy0 + CORRIDOR_W) {
+          if (wy < cy0 + 8 || wy > cy0 + CORRIDOR_W - 8) return true;
+          return false;
+        }
+      }
+      if (dx === -1) {
+        const cx0 = o.x - CORRIDOR_LEN, cy0 = o.y + ROOM_H / 2 - CORRIDOR_W / 2;
+        if (wx >= cx0 && wx <= cx0 + CORRIDOR_LEN && wy >= cy0 && wy <= cy0 + CORRIDOR_W) {
+          if (wy < cy0 + 8 || wy > cy0 + CORRIDOR_W - 8) return true;
+          return false;
+        }
+      }
+      if (dy === 1) {
+        const cx0 = o.x + ROOM_W / 2 - CORRIDOR_W / 2, cy0 = o.y + ROOM_H;
+        if (wy >= cy0 && wy <= cy0 + CORRIDOR_LEN && wx >= cx0 && wx <= cx0 + CORRIDOR_W) {
+          if (wx < cx0 + 8 || wx > cx0 + CORRIDOR_W - 8) return true;
+          return false;
+        }
+      }
+      if (dy === -1) {
+        const cx0 = o.x + ROOM_W / 2 - CORRIDOR_W / 2, cy0 = o.y - CORRIDOR_LEN;
+        if (wy >= cy0 && wy <= cy0 + CORRIDOR_LEN && wx >= cx0 && wx <= cx0 + CORRIDOR_W) {
+          if (wx < cx0 + 8 || wx > cx0 + CORRIDOR_W - 8) return true;
+          return false;
+        }
+      }
+    }
+  }
+
+  return true; // 其他区域默认墙外
+}
+
+function circleRectCollide(cx, cy, cr, rx, ry, rw, rh) {
+  const nx = clamp(cx, rx, rx + rw);
+  const ny = clamp(cy, ry, ry + rh);
+  return Math.hypot(cx - nx, cy - ny) < cr;
 }
 
 /* =========================================================
@@ -836,9 +961,7 @@ function loop(now) {
   const dt = Math.min((now - lastTime) / 1000, 0.05);
   lastTime = now;
   if (game) {
-    if (!game.paused && !game.over) {
-      updateGame(dt);
-    }
+    if (!game.paused && !game.over) updateGame(dt);
     drawGame();
     drawMinimap();
     updateHUD();
@@ -846,14 +969,11 @@ function loop(now) {
   rafId = requestAnimationFrame(loop);
 }
 
-function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-
 function updateGame(dt) {
   const g = game;
   const p = g.player;
-  const room = getCurrentRoom();
   g.time += dt;
-  if (g.doorCooldown > 0) g.doorCooldown -= dt;
+  if (g.roomBannerTimer > 0) g.roomBannerTimer -= dt;
 
   /* 移动 */
   let mx = 0, my = 0;
@@ -868,50 +988,24 @@ function updateGame(dt) {
   if (len > 0) {
     mx /= len; my /= len;
     p.dirX = mx; p.dirY = my;
-    p.x += mx * g.cfg.speed * dt;
-    p.y += my * g.cfg.speed * dt;
+    const sp = g.cfg.speed;
+    // X轴移动碰撞
+    const nx = p.x + mx * sp * dt;
+    if (!isBlockedAt(nx, p.y, p.r, true)) p.x = nx;
+    // Y轴移动碰撞
+    const ny = p.y + my * sp * dt;
+    if (!isBlockedAt(p.x, ny, p.r, true)) p.y = ny;
   }
 
-  /* 墙体与门洞碰撞 + 房间切换 */
-  const inLeftDoor = (p.y > ROOM_H / 2 - 70 && p.y < ROOM_H / 2 + 70);
-  const inRightDoor = inLeftDoor;
-  const inTopDoor = (p.x > ROOM_W / 2 - 70 && p.x < ROOM_W / 2 + 70);
-  const inBottomDoor = inTopDoor;
-
-  // 边界限制
-  if (p.x < WALL + p.r) {
-    if (inLeftDoor && room.cleared) {
-      trySwitchRoom(-1, 0);
-    } else {
-      p.x = WALL + p.r;
-    }
-  }
-  if (p.x > ROOM_W - WALL - p.r) {
-    if (inRightDoor && room.cleared) {
-      trySwitchRoom(1, 0);
-    } else {
-      p.x = ROOM_W - WALL - p.r;
-    }
-  }
-  if (p.y < WALL + p.r) {
-    if (inTopDoor && room.cleared) {
-      trySwitchRoom(0, -1);
-    } else {
-      p.y = WALL + p.r;
-    }
-  }
-  if (p.y > ROOM_H - WALL - p.r) {
-    if (inBottomDoor && room.cleared) {
-      trySwitchRoom(0, 1);
-    } else {
-      p.y = ROOM_H - WALL - p.r;
-    }
+  /* 根据位置更新当前激活房间 */
+  const loc = locatePosition(p.x, p.y);
+  if (loc.type === 'room' && loc.key !== g.activeRoomKey) {
+    g.activeRoomKey = loc.key;
+    setupRoomEntities(loc.key);
+    g.roomBannerTimer = 1.4;
   }
 
-  // 如果已经切换房间，结束本帧
-  if (getCurrentRoom() !== room) return;
-
-  /* 护盾回复与无敌帧 */
+  /* 护盾回复/无敌帧/技能计时 */
   if (p.invincible > 0) p.invincible -= dt;
   if (g.time - p.lastHitTime > 3 && g.shield < g.maxShield) {
     g.shield = Math.min(g.maxShield, g.shield + 18 * dt);
@@ -922,83 +1016,152 @@ function updateGame(dt) {
   /* 攻击 */
   p.attackTimer -= dt;
   const wantAttack = keys['j'] || keys[' '] || attackingByTouch;
-  if (wantAttack && p.attackTimer <= 0) {
-    tryAttack();
-  }
+  if (wantAttack && p.attackTimer <= 0) tryAttack();
 
-  /* 宝箱房交互 */
-  if (room.type === 'chest' && room.chest && !room.chest.opened) {
-    const dist = Math.hypot(p.x - room.chest.x, p.y - room.chest.y);
-    if (dist < p.r + 30) {
+  /* 宝箱 */
+  const room = getActiveRoom();
+  if (room && room.type === 'chest' && room.chest && !room.chest.opened) {
+    if (Math.hypot(p.x - room.chest.x, p.y - room.chest.y) < p.r + 28) {
       room.chest.opened = true;
       room.cleared = true;
       g.coins += 15;
       g.energy = Math.min(g.maxEnergy, g.energy + 40);
-      g.pickups.push({ x: room.chest.x, y: room.chest.y - 20, type: 'hp', life: 15 });
+      g.pickups.push({ x: room.chest.x, y: room.chest.y - 24, type: 'hp', life: 15 });
     }
   }
 
-  /* 子弹 */
+  /* 玩家子弹 */
   for (let i = g.bullets.length - 1; i >= 0; i--) {
     const b = g.bullets[i];
     b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
-    if (b.life <= 0 || b.x < 0 || b.x > ROOM_W || b.y < 0 || b.y > ROOM_H) {
+    if (b.life <= 0) { g.bullets.splice(i, 1); continue; }
+    if (isBlockedAt(b.x, b.y, 3, false)) {
+      // 检查是否击中掩体并可破坏
+      tryDamageCoverAt(b.x, b.y, b.damage);
       g.bullets.splice(i, 1); continue;
     }
+
     let hit = false;
-    for (const e of room.enemies) {
-      if (Math.hypot(b.x - e.x, b.y - e.y) < e.r + 5) {
-        e.hp -= b.damage;
-        e.hitFlash = 0.1;
-        if (b.pierce > 0) b.pierce--; else hit = true;
-        if (e.hp <= 0) killEnemy(e);
-        break;
+    for (const k in g.dungeon.rooms) {
+      const r = g.dungeon.rooms[k];
+      for (const e of r.enemies) {
+        if (Math.hypot(b.x - e.x, b.y - e.y) < e.r + 5) {
+          e.hp -= b.damage;
+          e.hitFlash = 0.1;
+          if (b.pierce > 0) b.pierce--; else hit = true;
+          if (e.hp <= 0) killEnemy(e, r);
+          break;
+        }
       }
+      if (hit) break;
     }
     if (hit) g.bullets.splice(i, 1);
   }
 
-  /* 敌人 */
-  for (let i = room.enemies.length - 1; i >= 0; i--) {
-    const e = room.enemies[i];
-    if (e.hp <= 0) { room.enemies.splice(i, 1); continue; }
-    if (e.hitFlash > 0) e.hitFlash -= dt;
-    if (e.stun > 0) { e.stun -= dt; continue; }
+  /* 房间怪物更新 */
+  const activeRoom = getActiveRoom();
+  if (activeRoom && !activeRoom.cleared) {
+    for (let i = activeRoom.enemies.length - 1; i >= 0; i--) {
+      const e = activeRoom.enemies[i];
+      if (e.hp <= 0) { activeRoom.enemies.splice(i, 1); continue; }
+      if (e.hitFlash > 0) e.hitFlash -= dt;
+      if (e.stun > 0) { e.stun -= dt; continue; }
 
-    const dx = p.x - e.x, dy = p.y - e.y;
-    const dist = Math.hypot(dx, dy) || 1;
-    if (dist > e.r + p.r + 4) {
-      e.x += dx / dist * e.speed * dt;
-      e.y += dy / dist * e.speed * dt;
-    } else {
-      hurtPlayer(e.damage);
+      const dx = p.x - e.x, dy = p.y - e.y;
+      const dist = Math.hypot(dx, dy) || 1;
+
+      if (e.ai === 'boss') {
+        updateBoss(e, dx, dy, dist, dt, activeRoom);
+      } else if (e.ai === 'melee') {
+        if (dist > e.r + p.r + 2) {
+          const nx = e.x + dx / dist * e.speed * dt;
+          const ny = e.y + dy / dist * e.speed * dt;
+          if (!isBlockedAt(nx, e.y, e.r, false)) e.x = nx;
+          if (!isBlockedAt(e.x, ny, e.r, false)) e.y = ny;
+        } else {
+          hurtPlayer(e.damage);
+        }
+      } else if (e.ai === 'ranged' || e.ai === 'spread') {
+        // 保持距离
+        const ideal = 180;
+        if (dist < ideal - 30) {
+          const nx = e.x - dx / dist * e.speed * dt;
+          const ny = e.y - dy / dist * e.speed * dt;
+          if (!isBlockedAt(nx, e.y, e.r, false)) e.x = nx;
+          if (!isBlockedAt(e.x, ny, e.r, false)) e.y = ny;
+        } else if (dist > ideal + 40) {
+          const nx = e.x + dx / dist * e.speed * dt;
+          const ny = e.y + dy / dist * e.speed * dt;
+          if (!isBlockedAt(nx, e.y, e.r, false)) e.x = nx;
+          if (!isBlockedAt(e.x, ny, e.r, false)) e.y = ny;
+        }
+        e.shootTimer -= dt;
+        if (e.shootTimer <= 0) {
+          e.shootTimer = 1.7;
+          const baseAng = Math.atan2(dy, dx);
+          const count = e.ai === 'spread' ? 5 : 1;
+          for (let k = 0; k < count; k++) {
+            const ang = e.ai === 'spread' ? baseAng + (k - 2) * 0.22 : baseAng;
+            spawnEnemyBullet(e, ang, 250, e.damage);
+          }
+        }
+      } else if (e.ai === 'charger') {
+        if (e.charging > 0) {
+          e.charging -= dt;
+          const nx = e.x + e.chargeVx * dt;
+          const ny = e.y + e.chargeVy * dt;
+          if (!isBlockedAt(nx, e.y, e.r, false)) e.x = nx; else e.charging = 0;
+          if (!isBlockedAt(e.x, ny, e.r, false)) e.y = ny; else e.charging = 0;
+          if (dist < e.r + p.r + 6) { hurtPlayer(e.damage + 1); e.charging = 0; }
+        } else {
+          e.chargeTimer -= dt;
+          if (dist < 300 && e.chargeTimer <= 0) {
+            e.charging = 0.55;
+            e.chargeVx = dx / dist * 360;
+            e.chargeVy = dy / dist * 360;
+            e.chargeTimer = 2.8;
+          } else if (dist > e.r + p.r + 4) {
+            const nx = e.x + dx / dist * e.speed * dt;
+            const ny = e.y + dy / dist * e.speed * dt;
+            if (!isBlockedAt(nx, e.y, e.r, false)) e.x = nx;
+            if (!isBlockedAt(e.x, ny, e.r, false)) e.y = ny;
+          } else {
+            hurtPlayer(e.damage);
+          }
+        }
+      }
     }
-    // 限制在房间内
-    e.x = clamp(e.x, WALL + e.r, ROOM_W - WALL - e.r);
-    e.y = clamp(e.y, WALL + e.r, ROOM_H - WALL - e.r);
 
-    e.shootTimer -= dt;
-    if (e.shootTimer <= 0) {
-      e.shootTimer = e.isBoss ? 0.85 : 1.6;
-      const count = e.isBoss ? 8 : 1;
-      const baseAng = Math.atan2(dy, dx);
-      for (let k = 0; k < count; k++) {
-        const ang = e.isBoss ? baseAng + (Math.PI * 2 / count) * k : baseAng;
-        g.enemyBullets.push({
-          x: e.x, y: e.y,
-          vx: Math.cos(ang) * (e.isBoss ? 210 : 260),
-          vy: Math.sin(ang) * (e.isBoss ? 210 : 260),
-          damage: e.damage, r: e.isBoss ? 6 : 5, life: 3.5
-        });
+    /* 清房检测 */
+    if (activeRoom.enemies.length === 0 && !activeRoom.cleared) {
+      if (activeRoom.type === 'chest' && activeRoom.chest && !activeRoom.chest.opened) {
+        // 等开箱
+      } else {
+        activeRoom.cleared = true;
+        if (activeRoom.type === 'portal') {
+          activeRoom.portal = { x: roomOrigin(activeRoom).x + ROOM_W / 2, y: roomOrigin(activeRoom).y + ROOM_H / 2, r: 36 };
+        }
       }
     }
   }
 
-  /* 敌弹 */
+  /* Boss房传送门检测 */
+  if (activeRoom && activeRoom.type === 'portal' && activeRoom.cleared) {
+    if (!activeRoom.portal) {
+      activeRoom.portal = { x: roomOrigin(activeRoom).x + ROOM_W / 2, y: roomOrigin(activeRoom).y + ROOM_H / 2, r: 36 };
+    }
+    if (Math.hypot(p.x - activeRoom.portal.x, p.y - activeRoom.portal.y) < p.r + activeRoom.portal.r) {
+      nextChapter();
+      return;
+    }
+  }
+
+  /* 敌方子弹 */
   for (let i = g.enemyBullets.length - 1; i >= 0; i--) {
     const b = g.enemyBullets[i];
     b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
-    if (b.life <= 0 || b.x < 0 || b.x > ROOM_W || b.y < 0 || b.y > ROOM_H) {
+    if (b.life <= 0 || isBlockedAt(b.x, b.y, 3, false)) {
+      if (b.life > 0) tryDamageCoverAt(b.x, b.y, b.damage);
       g.enemyBullets.splice(i, 1); continue;
     }
     if (Math.hypot(b.x - p.x, b.y - p.y) < p.r + b.r) {
@@ -1007,7 +1170,7 @@ function updateGame(dt) {
     }
   }
 
-  /* 拾取 */
+  /* 拾取物 */
   for (let i = g.pickups.length - 1; i >= 0; i--) {
     const pk = g.pickups[i];
     pk.life -= dt;
@@ -1020,57 +1183,78 @@ function updateGame(dt) {
     }
   }
 
-  /* 清房检测 */
-  if (room.enemies.length === 0 && !room.cleared) {
-    if (room.type === 'chest' && room.chest && !room.chest.opened) {
-      // 宝箱房需开箱
-    } else {
-      room.cleared = true;
-      if (room.type === 'portal') {
-        g.portalActive = true;
-        g.portalPos = { x: ROOM_W / 2, y: ROOM_H / 2, r: 36 };
+  /* 摄像机平滑跟随 */
+  const targetCamX = p.x - CW / 2;
+  const targetCamY = p.y - CH / 2;
+  g.camX += (targetCamX - g.camX) * Math.min(1, dt * 10);
+  g.camY += (targetCamY - g.camY) * Math.min(1, dt * 10);
+}
+
+function updateBoss(e, dx, dy, dist, dt, room) {
+  const g = game, p = g.player;
+  const orig = roomOrigin(room);
+  e.shootTimer -= dt;
+  if (e.charging > 0) {
+    e.charging -= dt;
+    const nx = e.x + e.chargeVx * dt, ny = e.y + e.chargeVy * dt;
+    if (!isBlockedAt(nx, e.y, e.r, false)) e.x = nx; else e.charging = 0;
+    if (!isBlockedAt(e.x, ny, e.r, false)) e.y = ny; else e.charging = 0;
+    if (dist < e.r + p.r + 6) { hurtPlayer(e.damage + 1); e.charging = 0; }
+    return;
+  }
+  e.chargeTimer -= dt;
+  if (e.chargeTimer <= 0 && dist < 360) {
+    e.charging = 0.65;
+    e.chargeVx = dx / (dist || 1) * 320;
+    e.chargeVy = dy / (dist || 1) * 320;
+    e.chargeTimer = 4.2;
+  } else if (dist > 120) {
+    const nx = e.x + dx / (dist || 1) * e.speed * dt;
+    const ny = e.y + dy / (dist || 1) * e.speed * dt;
+    if (!isBlockedAt(nx, e.y, e.r, false)) e.x = nx;
+    if (!isBlockedAt(e.x, ny, e.r, false)) e.y = ny;
+  }
+  if (e.shootTimer <= 0) {
+    e.shootTimer = 0.9;
+    const count = 10;
+    const base = g.time * 0.6;
+    for (let k = 0; k < count; k++) {
+      const ang = base + (Math.PI * 2 / count) * k;
+      spawnEnemyBullet(e, ang, 205, e.damage);
+    }
+    // 瞄准三连发
+    const aim = Math.atan2(dy, dx);
+    for (let k = -1; k <= 1; k++) spawnEnemyBullet(e, aim + k * 0.14, 250, e.damage);
+  }
+}
+
+function spawnEnemyBullet(e, ang, speed, damage) {
+  game.enemyBullets.push({
+    x: e.x, y: e.y,
+    vx: Math.cos(ang) * speed,
+    vy: Math.sin(ang) * speed,
+    damage, r: e.isBoss ? 6 : 5, life: 3.5
+  });
+}
+
+function tryDamageCoverAt(wx, wy, dmg) {
+  const loc = locatePosition(wx, wy);
+  if (loc.type !== 'room') return;
+  for (const c of loc.room.covers) {
+    if (c.dead) continue;
+    if (circleRectCollide(wx, wy, 4, c.x - c.w / 2, c.y - c.h / 2, c.w, c.h)) {
+      c.hp -= dmg;
+      if (c.hp <= 0) {
+        c.dead = true;
+        // 掉资源
+        game.pickups.push({ x: c.x, y: c.y, type: Math.random() < 0.5 ? 'energy' : 'coin', life: 12 });
       }
+      break;
     }
   }
-
-  /* 传送门 */
-  if (g.portalActive && g.portalPos) {
-    if (Math.hypot(p.x - g.portalPos.x, p.y - g.portalPos.y) < p.r + g.portalPos.r) {
-      nextChapter();
-    }
-  }
-
-  /* 摄像机跟随并限制在房间内 */
-  g.camX = clamp(p.x - CW / 2, 0, Math.max(0, ROOM_W - CW));
-  g.camY = clamp(p.y - CH / 2, 0, Math.max(0, ROOM_H - CH));
 }
 
-function trySwitchRoom(dx, dy) {
-  const g = game;
-  if (g.doorCooldown > 0) return;
-  const room = getCurrentRoom();
-  if (!room.cleared) return;
-
-  const nb = g.dungeon.neighbors[g.curKey]?.find(n => n.dir[0] === dx && n.dir[1] === dy);
-  if (!nb) return;
-
-  const nextRoom = g.dungeon.rooms[nb.key];
-  if (!nextRoom) return;
-
-  g.curKey = nb.key;
-  nextRoom.visited = true;
-  g.doorCooldown = 0.45;
-
-  // 从对侧门进入
-  if (dx === 1) { g.player.x = WALL + g.player.r + 10; g.player.y = ROOM_H / 2; }
-  if (dx === -1) { g.player.x = ROOM_W - WALL - g.player.r - 10; g.player.y = ROOM_H / 2; }
-  if (dy === 1) { g.player.y = WALL + g.player.r + 10; g.player.x = ROOM_W / 2; }
-  if (dy === -1) { g.player.y = ROOM_H - WALL - g.player.r - 10; g.player.x = ROOM_W / 2; }
-
-  setupCurrentRoom();
-}
-
-function killEnemy(e) {
+function killEnemy(e, room) {
   const g = game;
   g.pickups.push({ x: e.x, y: e.y, type: 'energy', life: 10 });
   g.pickups.push({ x: e.x + 12, y: e.y, type: 'coin', life: 10 });
@@ -1078,59 +1262,78 @@ function killEnemy(e) {
 }
 
 function tryAttack() {
-  const g = game, p = g.player, cfg = g.cfg, room = getCurrentRoom();
+  const g = game, p = g.player, cfg = g.cfg;
   const skillOn = p.skillActive > 0;
   p.attackTimer = cfg.attackInterval * (skillOn ? 0.5 : 1);
   if (g.energy < cfg.energyCost) return;
   g.energy -= cfg.energyCost;
 
+  // 找最近敌人
   let target = null, minD = 9999;
-  for (const e of room.enemies) {
-    const d = Math.hypot(e.x - p.x, e.y - p.y);
-    if (d < minD) { minD = d; target = e; }
+  for (const k in g.dungeon.rooms) {
+    const r = g.dungeon.rooms[k];
+    for (const e of r.enemies) {
+      const d = Math.hypot(e.x - p.x, e.y - p.y);
+      if (d < minD) { minD = d; target = e; }
+    }
   }
-  let ang = target ? Math.atan2(target.y - p.y, target.x - p.x) : Math.atan2(p.dirY, p.dirX);
-
-  const isArcher = cfg.key === '弓箭';
+  const ang = target ? Math.atan2(target.y - p.y, target.x - p.x) : Math.atan2(p.dirY, p.dirX);
   const isSword = cfg.key === '剑修';
   const shots = (isSword && skillOn) ? 2 : 1;
 
   for (let s = 0; s < shots; s++) {
-    const spread = shots > 1 ? (s === 0 ? -0.12 : 0.12) : 0;
+    const spread = shots > 1 ? (s === 0 ? -0.1 : 0.1) : 0;
     const a = ang + spread;
     let dmg = cfg.damage, pierce = 0;
-    if (isArcher && skillOn) {
-      pierce = 2; dmg += 2;
-      if (Math.random() < 0.25) dmg *= 2;
-    } else if (Math.random() < cfg.critRate) {
-      dmg *= 2;
-    }
+    if (Math.random() < cfg.critRate) dmg *= 2;
     g.bullets.push({
-      x: p.x + Math.cos(a) * 20,
-      y: p.y + Math.sin(a) * 20,
+      x: p.x + Math.cos(a) * 18,
+      y: p.y + Math.sin(a) * 18,
       vx: Math.cos(a) * cfg.bulletSpeed,
       vy: Math.sin(a) * cfg.bulletSpeed,
-      damage: dmg, pierce, life: 1.6
+      damage: dmg, pierce, life: 1.5
     });
   }
 }
 
 function triggerSkill() {
-  const g = game, p = g.player, cfg = g.cfg, room = getCurrentRoom();
+  const g = game, p = g.player, cfg = g.cfg;
   if (g.paused || g.over || p.skillTimer > 0) return;
   p.skillTimer = cfg.skillCooldown;
 
-  if (cfg.key === '剑修') p.skillActive = cfg.skillDuration;
-  else if (cfg.key === '弓箭') p.skillActive = cfg.skillDuration;
-  else if (cfg.key === '法修') {
-    const sorted = [...room.enemies].sort((a, b) =>
-      Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y)
-    ).slice(0, 3);
-    for (const e of sorted) {
-      e.hp -= 8;
-      e.stun = 2.5;
-      if (e.hp <= 0) killEnemy(e);
+  if (cfg.key === '剑修') {
+    p.skillActive = cfg.skillDuration;
+  } else if (cfg.key === '法修') {
+    // 瞬发连锁闪电：最多3个敌人8伤害+2秒眩晕
+    const all = [];
+    for (const k in g.dungeon.rooms) {
+      for (const e of g.dungeon.rooms[k].enemies) {
+        all.push({ e, d: Math.hypot(e.x - p.x, e.y - p.y) });
+      }
     }
+    all.sort((a, b) => a.d - b.d);
+    all.slice(0, 3).forEach(({ e }) => {
+      e.hp -= 8;
+      e.stun = 2.0;
+      if (e.hp <= 0) killEnemy(e);
+    });
+  } else if (cfg.key === '弓箭') {
+    // 专注射击：瞬发强化穿透箭
+    let target = null, minD = 9999;
+    for (const k in g.dungeon.rooms) {
+      for (const e of g.dungeon.rooms[k].enemies) {
+        const d = Math.hypot(e.x - p.x, e.y - p.y);
+        if (d < minD) { minD = d; target = e; }
+      }
+    }
+    const ang = target ? Math.atan2(target.y - p.y, target.x - p.x) : Math.atan2(p.dirY, p.dirX);
+    g.bullets.push({
+      x: p.x + Math.cos(ang) * 18,
+      y: p.y + Math.sin(ang) * 18,
+      vx: Math.cos(ang) * 760,
+      vy: Math.sin(ang) * 760,
+      damage: 16, pierce: 3, life: 1.8
+    });
   }
 }
 
@@ -1153,26 +1356,27 @@ function nextChapter() {
   const g = game;
   const nextCh = g.chapter + 1;
   if (nextCh > 3) { gameOver(true); return; }
-
   g.chapter = nextCh;
   const newSeed = Math.floor(Math.random() * 1e9);
   g.seed = newSeed;
   g.dungeon = generateDungeon(newSeed, nextCh);
   g.curKey = g.dungeon.startKey;
+  g.activeRoomKey = g.dungeon.startKey;
   const startRoom = g.dungeon.rooms[g.curKey];
-  startRoom.visited = true;
-  g.player.x = ROOM_W / 2;
-  g.player.y = ROOM_H / 2;
-  setupCurrentRoom();
+  setupRoomEntities(g.curKey);
+  const orig = roomOrigin(startRoom);
+  g.player.x = orig.x + ROOM_W / 2;
+  g.player.y = orig.y + ROOM_H / 2;
+  g.bullets = [];
+  g.enemyBullets = [];
+  g.pickups = [];
 }
 
 function gameOver(isWin) {
   const g = game;
   g.over = true;
   if (activeSlot !== null) {
-    const saves = getSaves();
-    saves[activeSlot] = null;
-    setSaves(saves);
+    const saves = getSaves(); saves[activeSlot] = null; setSaves(saves);
   }
   document.getElementById('resultTitle').innerText = isWin ? '通关胜利！' : '挑战失败';
   document.getElementById('resultDesc').innerText = isWin
@@ -1180,7 +1384,6 @@ function gameOver(isWin) {
     : '生命值归零，对应存档已自动删除。';
   document.getElementById('resultModal').classList.add('active');
 }
-
 function closeResultAndHome() {
   document.getElementById('resultModal').classList.remove('active');
   activeSlot = null;
@@ -1198,13 +1401,13 @@ function togglePause(show) {
 
 function buildSaveData() {
   const g = game;
-  const room = getCurrentRoom();
+  const room = getActiveRoom();
   return {
     charName: g.charName,
     chapter: g.chapter,
     seed: g.seed,
-    roomGx: room.gx,
-    roomGy: room.gy,
+    curGx: room.gx,
+    curGy: room.gy,
     roomStates: serializeRoomStates(g.dungeon),
     hp: Math.max(1, Math.round(g.hp)),
     maxHp: g.maxHp,
@@ -1221,9 +1424,8 @@ function saveAndExit() {
   if (!game) return;
   const saves = getSaves();
   const data = buildSaveData();
-  if (activeSlot !== null) {
-    saves[activeSlot] = data;
-  } else {
+  if (activeSlot !== null) saves[activeSlot] = data;
+  else {
     const emptyIdx = saves.findIndex(s => s === null);
     const idx = emptyIdx !== -1 ? emptyIdx : 0;
     saves[idx] = data;
@@ -1231,249 +1433,331 @@ function saveAndExit() {
   }
   setSaves(saves);
   togglePause(false);
-  game = null;
-  activeSlot = null;
+  game = null; activeSlot = null;
   showScreen('screen-home');
 }
 
 function directExit() {
   if (game && activeSlot !== null) {
-    const saves = getSaves();
-    saves[activeSlot] = buildSaveData();
-    setSaves(saves);
+    const saves = getSaves(); saves[activeSlot] = buildSaveData(); setSaves(saves);
   }
   togglePause(false);
-  game = null;
-  activeSlot = null;
+  game = null; activeSlot = null;
   showScreen('screen-home');
 }
 
 /* =========================================================
-   九、绘制房间/走廊门/小地图（图3风格）
+   九、绘制（连续地图+走廊+掩体+简笔人物怪物）
    ========================================================= */
 function drawGame() {
   const g = game;
   if (!g) return;
-  const room = getCurrentRoom();
   const camX = g.camX, camY = g.camY;
 
   ctx.clearRect(0, 0, CW, CH);
-  ctx.fillStyle = '#0c1f28';
+  ctx.fillStyle = '#0c171d';
   ctx.fillRect(0, 0, CW, CH);
 
   ctx.save();
   ctx.translate(-camX, -camY);
 
-  // 地板（青绿色像素砖风格）
-  const tile = 60;
-  for (let y = WALL; y < ROOM_H - WALL; y += tile) {
-    for (let x = WALL; x < ROOM_W - WALL; x += tile) {
-      const cx = Math.floor((x - WALL) / tile);
-      const cy = Math.floor((y - WALL) / tile);
-      ctx.fillStyle = (cx + cy) % 2 === 0 ? '#1c3d47' : '#17343d';
-      ctx.fillRect(x, y, tile, tile);
-      ctx.strokeStyle = 'rgba(255,255,255,0.03)';
-      ctx.strokeRect(x, y, tile, tile);
+  // 绘制可见房间与走廊
+  for (const k in g.dungeon.rooms) {
+    const r = g.dungeon.rooms[k];
+    const o = roomOrigin(r);
+    if (o.x + ROOM_W < camX - 200 || o.x > camX + CW + 200) continue;
+    if (o.y + ROOM_H < camY - 200 || o.y > camY + CH + 200) continue;
+    if (!r.visited) continue;
+
+    drawRoom(r, o, g);
+  }
+
+  // 走廊
+  for (const k in g.dungeon.rooms) {
+    const r = g.dungeon.rooms[k];
+    if (!r.visited) continue;
+    const o = roomOrigin(r);
+    for (const nb of (g.dungeon.neighbors[k] || [])) {
+      const nr = g.dungeon.rooms[nb.key];
+      if (!nr.visited) continue;
+      if (r.gx > nr.gx || r.gy > nr.gy) continue; // 只画一次
+      drawCorridor(r, nb, o);
     }
-  }
-
-  // 四周墙体（草绿色/石墙风格）
-  ctx.fillStyle = '#2f5e4e';
-  ctx.fillRect(0, 0, ROOM_W, WALL);
-  ctx.fillRect(0, ROOM_H - WALL, ROOM_W, WALL);
-  ctx.fillRect(0, 0, WALL, ROOM_H);
-  ctx.fillRect(ROOM_W - WALL, 0, WALL, ROOM_H);
-
-  // 墙砖纹理
-  ctx.fillStyle = '#3d7a65';
-  for (let x = 0; x < ROOM_W; x += 48) {
-    ctx.fillRect(x + 4, 6, 38, WALL - 12);
-    ctx.fillRect(x + 4, ROOM_H - WALL + 6, 38, WALL - 12);
-  }
-
-  // 门洞/走廊连接口
-  const nbs = g.dungeon.neighbors[g.curKey] || [];
-  const doorWidth = 140;
-  const doorPositions = {
-    '1,0': { x: ROOM_W - WALL, y: ROOM_H / 2 - doorWidth / 2, w: WALL, h: doorWidth, dir: 'right' },
-    '-1,0': { x: 0, y: ROOM_H / 2 - doorWidth / 2, w: WALL, h: doorWidth, dir: 'left' },
-    '0,1': { x: ROOM_W / 2 - doorWidth / 2, y: ROOM_H - WALL, w: doorWidth, h: WALL, dir: 'bottom' },
-    '0,-1': { x: ROOM_W / 2 - doorWidth / 2, y: 0, w: doorWidth, h: WALL, dir: 'top' }
-  };
-
-  // 先清空所有门洞底图
-  for (const dk in doorPositions) {
-    const dp = doorPositions[dk];
-    ctx.fillStyle = '#102a33';
-    ctx.fillRect(dp.x, dp.y, dp.w, dp.h);
-  }
-  // 对实际存在的邻居画门/锁
-  for (const nb of nbs) {
-    const dk = `${nb.dir[0]},${nb.dir[1]}`;
-    const dp = doorPositions[dk];
-    if (!dp) continue;
-    ctx.fillStyle = room.cleared ? '#66cc99' : '#8c3b32';
-    ctx.fillRect(dp.x, dp.y, dp.w, dp.h);
-    ctx.strokeStyle = '#f5d799';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(dp.x, dp.y, dp.w, dp.h);
-
-    ctx.fillStyle = '#fff';
-    ctx.font = '11px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(room.cleared ? '门' : '锁', dp.x + dp.w / 2, dp.y + dp.h / 2 + 4);
-  }
-
-  // 宝箱
-  if (room.type === 'chest' && room.chest) {
-    const c = room.chest;
-    ctx.fillStyle = c.opened ? '#7f8c8d' : '#d4a017';
-    ctx.strokeStyle = '#4a3f35';
-    ctx.lineWidth = 2;
-    ctx.fillRect(c.x - 22, c.y - 16, 44, 32);
-    ctx.strokeRect(c.x - 22, c.y - 16, 44, 32);
-    ctx.fillStyle = '#fff';
-    ctx.font = '11px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(c.opened ? '已开' : '宝箱', c.x, c.y + 4);
-  }
-
-  // 传送门（蓝色漩涡，仿图3）
-  if (g.portalActive && g.portalPos) {
-    const pt = g.portalPos;
-    ctx.save();
-    ctx.translate(pt.x, pt.y);
-    ctx.rotate(g.time * 2);
-    for (let r = pt.r; r > 8; r -= 7) {
-      ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI * 1.6);
-      ctx.strokeStyle = r % 2 === 0 ? '#4da6ff' : '#1f5fbf';
-      ctx.lineWidth = 4;
-      ctx.stroke();
-    }
-    ctx.restore();
-    ctx.fillStyle = '#081020';
-    ctx.beginPath();
-    ctx.arc(pt.x, pt.y, 14, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.font = '11px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('下一章', pt.x, pt.y + pt.r + 14);
   }
 
   // 拾取物
   for (const pk of g.pickups) {
+    if (pk.x < camX - 30 || pk.x > camX + CW + 30 || pk.y < camY - 30 || pk.y > camY + CH + 30) continue;
     ctx.beginPath();
-    ctx.arc(pk.x, pk.y, 6, 0, Math.PI * 2);
+    ctx.arc(pk.x, pk.y, 5.5, 0, Math.PI * 2);
     ctx.fillStyle = pk.type === 'energy' ? '#5dade2' : pk.type === 'hp' ? '#e74c3c' : '#f1c40f';
     ctx.fill();
-  }
-
-  // 敌人
-  for (const e of room.enemies) {
-    ctx.save();
-    ctx.fillStyle = e.hitFlash > 0 ? '#fff' : (e.isBoss ? '#8e44ad' : '#c0392b');
-    ctx.strokeStyle = '#111';
-    ctx.lineWidth = 2;
-    if (e.isBoss) {
-      ctx.fillRect(e.x - e.r, e.y - e.r, e.r * 2, e.r * 2);
-      ctx.strokeRect(e.x - e.r, e.y - e.r, e.r * 2, e.r * 2);
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 12px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('Boss', e.x, e.y + 4);
-    } else {
-      ctx.beginPath();
-      ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
-      ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#fff';
-      ctx.font = '10px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('怪', e.x, e.y + 3);
-    }
-    if (e.stun > 0) {
-      ctx.fillStyle = '#f1c40f';
-      ctx.font = '12px sans-serif';
-      ctx.fillText('⚡', e.x, e.y - e.r - 6);
-    }
-    const w = e.r * 2.2;
-    ctx.fillStyle = '#222';
-    ctx.fillRect(e.x - w / 2, e.y - e.r - 12, w, 5);
-    ctx.fillStyle = '#e74c3c';
-    ctx.fillRect(e.x - w / 2, e.y - e.r - 12, w * Math.max(0, e.hp / e.maxHp), 5);
-    ctx.restore();
   }
 
   // 子弹
   ctx.fillStyle = '#ffe680';
   for (const b of g.bullets) {
-    ctx.beginPath(); ctx.arc(b.x, b.y, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(b.x, b.y, 4.5, 0, Math.PI * 2); ctx.fill();
   }
   ctx.fillStyle = '#ff6b6b';
   for (const b of g.enemyBullets) {
     ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
   }
 
-  // 玩家（优先用仓库里的 player_*.png 立绘，缺图则占位圆）
-  const p = g.player;
+  // 玩家
+  drawPlayer(g, g.player);
+
+  ctx.restore();
+
+  // 切房提示
+  if (g.roomBannerTimer > 0) {
+    const ar = getActiveRoom();
+    const label = ar.type === 'portal' ? 'Boss房' : ar.type === 'chest' ? '宝箱房' : ar.type === 'start' ? '起始房' : '战斗房';
+    ctx.fillStyle = 'rgba(0,0,0,.55)';
+    ctx.fillRect(CW / 2 - 70, 16, 140, 28);
+    ctx.fillStyle = '#f5d799';
+    ctx.font = 'bold 15px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(label, CW / 2, 35);
+  }
+}
+
+function drawRoom(r, o, g) {
+  // 地板格砖
+  const tile = 60;
+  for (let y = 0; y < ROOM_H; y += tile) {
+    for (let x = 0; x < ROOM_W; x += tile) {
+      const cx = Math.floor(x / tile), cy = Math.floor(y / tile);
+      ctx.fillStyle = (cx + cy) % 2 === 0 ? '#1e414c' : '#193741';
+      ctx.fillRect(o.x + x, o.y + y, tile, tile);
+    }
+  }
+
+  // 墙体
+  ctx.fillStyle = '#2f5e4e';
+  ctx.fillRect(o.x, o.y, ROOM_W, WALL);
+  ctx.fillRect(o.x, o.y + ROOM_H - WALL, ROOM_W, WALL);
+  ctx.fillRect(o.x, o.y, WALL, ROOM_H);
+  ctx.fillRect(o.x + ROOM_W - WALL, o.y, WALL, ROOM_H);
+
+  // 四门通道开洞（深色地面通到走廊）
+  const centerX = o.x + ROOM_W / 2, centerY = o.y + ROOM_H / 2;
+  const hw = CORRIDOR_W / 2;
+  ctx.fillStyle = '#17343d';
+  ctx.fillRect(o.x, centerY - hw, WALL, CORRIDOR_W);
+  ctx.fillRect(o.x + ROOM_W - WALL, centerY - hw, WALL, CORRIDOR_W);
+  ctx.fillRect(centerX - hw, o.y, CORRIDOR_W, WALL);
+  ctx.fillRect(centerX - hw, o.y + ROOM_H - WALL, CORRIDOR_W, WALL);
+
+  // 门锁栅栏
+  if (!r.cleared) {
+    ctx.fillStyle = '#c0392b';
+    ctx.fillRect(o.x, centerY - hw, WALL, CORRIDOR_W);
+    ctx.fillRect(o.x + ROOM_W - WALL, centerY - hw, WALL, CORRIDOR_W);
+    ctx.fillRect(centerX - hw, o.y, CORRIDOR_W, WALL);
+    ctx.fillRect(centerX - hw, o.y + ROOM_H - WALL, CORRIDOR_W, WALL);
+    // 栅栏线条
+    ctx.strokeStyle = '#f5b041';
+    ctx.lineWidth = 2;
+    for (let i = -hw + 16; i < hw; i += 24) {
+      ctx.beginPath();
+      ctx.moveTo(o.x, centerY + i); ctx.lineTo(o.x + WALL, centerY + i);
+      ctx.moveTo(o.x + ROOM_W - WALL, centerY + i); ctx.lineTo(o.x + ROOM_W, centerY + i);
+      ctx.moveTo(centerX + i, o.y); ctx.lineTo(centerX + i, o.y + WALL);
+      ctx.moveTo(centerX + i, o.y + ROOM_H - WALL); ctx.lineTo(centerX + i, o.y + ROOM_H);
+      ctx.stroke();
+    }
+  }
+
+  // 掩体
+  for (const c of r.covers) {
+    if (c.dead) continue;
+    if (c.type === 'stone') {
+      ctx.fillStyle = '#7f8c8d';
+      ctx.strokeStyle = '#2c3e50';
+      ctx.lineWidth = 2;
+      ctx.fillRect(c.x - c.w / 2, c.y - c.h / 2, c.w, c.h);
+      ctx.strokeRect(c.x - c.w / 2, c.y - c.h / 2, c.w, c.h);
+      ctx.fillStyle = '#95a5a6';
+      ctx.fillRect(c.x - c.w / 2 + 5, c.y - c.h / 2 + 5, c.w - 10, c.h - 10);
+    } else {
+      ctx.fillStyle = '#b9770e';
+      ctx.strokeStyle = '#5d4037';
+      ctx.lineWidth = 2;
+      ctx.fillRect(c.x - c.w / 2, c.y - c.h / 2, c.w, c.h);
+      ctx.strokeRect(c.x - c.w / 2, c.y - c.h / 2, c.w, c.h);
+      ctx.beginPath();
+      ctx.moveTo(c.x - c.w / 2, c.y - c.h / 2);
+      ctx.lineTo(c.x + c.w / 2, c.y + c.h / 2);
+      ctx.stroke();
+    }
+    // 掩体血条
+    if (c.hp < c.maxHp) {
+      ctx.fillStyle = '#222';
+      ctx.fillRect(c.x - c.w / 2, c.y - c.h / 2 - 7, c.w, 4);
+      ctx.fillStyle = '#e67e22';
+      ctx.fillRect(c.x - c.w / 2, c.y - c.h / 2 - 7, c.w * (c.hp / c.maxHp), 4);
+    }
+  }
+
+  // 宝箱
+  if (r.type === 'chest' && r.chest) {
+    const c = r.chest;
+    ctx.fillStyle = c.opened ? '#7f8c8d' : '#d4a017';
+    ctx.strokeStyle = '#4a3f35';
+    ctx.lineWidth = 2;
+    ctx.fillRect(c.x - 20, c.y - 15, 40, 30);
+    ctx.strokeRect(c.x - 20, c.y - 15, 40, 30);
+  }
+
+  // Boss传送门
+  if (r.type === 'portal' && r.cleared && r.portal) {
+    const pt = r.portal;
+    ctx.save();
+    ctx.translate(pt.x, pt.y);
+    ctx.rotate(g.time * 2);
+    for (let rad = pt.r; rad > 8; rad -= 7) {
+      ctx.beginPath();
+      ctx.arc(0, 0, rad, 0, Math.PI * 1.6);
+      ctx.strokeStyle = rad % 2 === 0 ? '#4da6ff' : '#1f5fbf';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+    }
+    ctx.restore();
+    ctx.fillStyle = '#081020';
+    ctx.beginPath(); ctx.arc(pt.x, pt.y, 13, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // 怪物（简单模型）
+  for (const e of r.enemies) {
+    drawEnemy(e, g);
+  }
+}
+
+function drawCorridor(r, nb, o) {
+  const [dx, dy] = nb.dir;
+  if (dx === 1) {
+    const x0 = o.x + ROOM_W, y0 = o.y + ROOM_H / 2 - CORRIDOR_W / 2;
+    ctx.fillStyle = '#1c3b44';
+    ctx.fillRect(x0, y0, CORRIDOR_LEN, CORRIDOR_W);
+    ctx.fillStyle = '#2f5e4e';
+    ctx.fillRect(x0, y0 - 10, CORRIDOR_LEN, 10);
+    ctx.fillRect(x0, y0 + CORRIDOR_W, CORRIDOR_LEN, 10);
+  } else if (dy === 1) {
+    const x0 = o.x + ROOM_W / 2 - CORRIDOR_W / 2, y0 = o.y + ROOM_H;
+    ctx.fillStyle = '#1c3b44';
+    ctx.fillRect(x0, y0, CORRIDOR_W, CORRIDOR_LEN);
+    ctx.fillStyle = '#2f5e4e';
+    ctx.fillRect(x0 - 10, y0, 10, CORRIDOR_LEN);
+    ctx.fillRect(x0 + CORRIDOR_W, y0, 10, CORRIDOR_LEN);
+  }
+}
+
+/* 简单小人玩家模型（剑/杖/弓区分） */
+function drawPlayer(g, p) {
+  const cfg = g.cfg;
   ctx.save();
   if (p.invincible > 0 && Math.floor(g.time * 20) % 2 === 0) ctx.globalAlpha = 0.45;
-  const pImg = getImg(g.cfg.playerImg);
-  if (pImg) {
-    ctx.drawImage(pImg, p.x - 26, p.y - 30, 52, 60);
-  } else {
-    ctx.fillStyle = '#5dade2';
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 11px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(g.cfg.key, p.x, p.y + 4);
-  }
+  // 阴影
+  ctx.fillStyle = 'rgba(0,0,0,0.35)';
+  ctx.beginPath(); ctx.ellipse(p.x, p.y + 15, 14, 6, 0, 0, Math.PI * 2); ctx.fill();
+  // 身体
+  ctx.fillStyle = cfg.key === '剑修' ? '#d4a017' : cfg.key === '法修' ? '#4a69bd' : '#27ae60';
+  ctx.beginPath(); ctx.arc(p.x, p.y + 2, 12, 0, Math.PI * 2); ctx.fill();
+  // 头
+  ctx.fillStyle = '#f7dc6f';
+  ctx.beginPath(); ctx.arc(p.x, p.y - 11, 8, 0, Math.PI * 2); ctx.fill();
+  // 眼睛
+  ctx.fillStyle = '#111';
+  ctx.beginPath(); ctx.arc(p.x - 3, p.y - 12, 1.6, 0, Math.PI * 2); ctx.arc(p.x + 3, p.y - 12, 1.6, 0, Math.PI * 2); ctx.fill();
+  // 武器
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 3;
+  const ang = Math.atan2(p.dirY, p.dirX);
+  const wx = p.x + Math.cos(ang) * 15, wy = p.y + Math.sin(ang) * 15;
+  ctx.beginPath();
+  ctx.moveTo(p.x, p.y + 2);
+  ctx.lineTo(wx, wy);
+  ctx.stroke();
+
   if (p.skillActive > 0) {
     ctx.strokeStyle = '#f1c40f';
-    ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 8, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(p.x, p.y, 19, 0, Math.PI * 2); ctx.stroke();
   }
-  ctx.restore();
   ctx.restore();
 }
 
-/* 右上角小地图（仿图3） */
+/* 简单怪物模型 */
+function drawEnemy(e, g) {
+  ctx.save();
+  ctx.fillStyle = 'rgba(0,0,0,0.3)';
+  ctx.beginPath(); ctx.ellipse(e.x, e.y + e.r - 2, e.r * 0.9, e.r * 0.4, 0, 0, Math.PI * 2); ctx.fill();
+
+  if (e.isBoss) {
+    ctx.fillStyle = e.hitFlash > 0 ? '#fff' : '#8e44ad';
+    ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#f1c40f'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Boss', e.x, e.y + 4);
+  } else {
+    const colorMap = { melee: '#c0392b', ranged: '#2980b9', spread: '#8e44ad', charger: '#d35400' };
+    ctx.fillStyle = e.hitFlash > 0 ? '#fff' : (colorMap[e.ai] || '#c0392b');
+    ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#111'; ctx.lineWidth = 1.5; ctx.stroke();
+    // 眼睛
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.arc(e.x - 4, e.y - 2, 2.5, 0, Math.PI * 2);
+    ctx.arc(e.x + 4, e.y - 2, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#111';
+    ctx.beginPath();
+    ctx.arc(e.x - 4, e.y - 2, 1.2, 0, Math.PI * 2);
+    ctx.arc(e.x + 4, e.y - 2, 1.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  if (e.stun > 0) {
+    ctx.fillStyle = '#f1c40f';
+    ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('⚡', e.x, e.y - e.r - 8);
+  }
+  const w = e.r * 2.2;
+  ctx.fillStyle = '#222';
+  ctx.fillRect(e.x - w / 2, e.y - e.r - 12, w, 4.5);
+  ctx.fillStyle = '#e74c3c';
+  ctx.fillRect(e.x - w / 2, e.y - e.r - 12, w * Math.max(0, e.hp / e.maxHp), 4.5);
+  ctx.restore();
+}
+
+/* 右上角小地图 */
 function drawMinimap() {
   const g = game;
   if (!g) return;
-  miniCtx.clearRect(0, 0, 130, 130);
-  const dungeon = g.dungeon;
-  const rooms = Object.values(dungeon.rooms);
-  if (rooms.length === 0) return;
+  miniCtx.clearRect(0, 0, 112, 112);
+  const rooms = Object.values(g.dungeon.rooms);
+  if (!rooms.length) return;
 
-  const pad = 16;
-  const cellW = 22, cellH = 18, gap = 6;
+  const cellW = 16, cellH = 13, gap = 5;
   const minX = Math.min(...rooms.map(r => r.gx));
   const maxX = Math.max(...rooms.map(r => r.gx));
   const minY = Math.min(...rooms.map(r => r.gy));
   const maxY = Math.max(...rooms.map(r => r.gy));
-
   const totalW = (maxX - minX + 1) * (cellW + gap) - gap;
   const totalH = (maxY - minY + 1) * (cellH + gap) - gap;
-  const offX = (130 - totalW) / 2;
-  const offY = (130 - totalH) / 2;
+  const offX = (112 - totalW) / 2;
+  const offY = (112 - totalH) / 2;
+  const posOf = r => ({ x: offX + (r.gx - minX) * (cellW + gap), y: offY + (r.gy - minY) * (cellH + gap) });
 
-  const posOf = r => ({
-    x: offX + (r.gx - minX) * (cellW + gap),
-    y: offY + (r.gy - minY) * (cellH + gap)
-  });
-
-  // 连线（走廊）
-  for (const k in dungeon.rooms) {
-    const r = dungeon.rooms[k];
+  // 走廊连线
+  for (const k in g.dungeon.rooms) {
+    const r = g.dungeon.rooms[k];
     if (!r.visited) continue;
     const p1 = posOf(r);
-    for (const nb of (dungeon.neighbors[k] || [])) {
-      const nr = dungeon.rooms[nb.key];
+    for (const nb of (g.dungeon.neighbors[k] || [])) {
+      const nr = g.dungeon.rooms[nb.key];
       if (!nr.visited) continue;
       const p2 = posOf(nr);
       miniCtx.strokeStyle = '#7f8c8d';
@@ -1485,9 +1769,8 @@ function drawMinimap() {
     }
   }
 
-  // 房间方块
-  for (const k in dungeon.rooms) {
-    const r = dungeon.rooms[k];
+  for (const k in g.dungeon.rooms) {
+    const r = g.dungeon.rooms[k];
     if (!r.visited) continue;
     const pos = posOf(r);
     let color = '#7f8c8d';
@@ -1495,30 +1778,26 @@ function drawMinimap() {
     if (r.type === 'chest') color = '#f39c12';
     if (r.type === 'portal') color = '#5dade2';
     if (!r.cleared) color = '#943126';
-
     miniCtx.fillStyle = color;
     miniCtx.fillRect(pos.x, pos.y, cellW, cellH);
-    miniCtx.strokeStyle = (k === g.curKey) ? '#fff' : '#222';
-    miniCtx.lineWidth = (k === g.curKey) ? 2.5 : 1;
+    miniCtx.strokeStyle = (k === g.activeRoomKey) ? '#fff' : '#222';
+    miniCtx.lineWidth = (k === g.activeRoomKey) ? 2 : 1;
     miniCtx.strokeRect(pos.x, pos.y, cellW, cellH);
   }
 }
 
-/* =========================================================
-   十、HUD
-   ========================================================= */
+/* HUD */
 function updateHUD() {
   const g = game;
   if (!g) return;
   const p = g.player;
-  const room = getCurrentRoom();
   const skillText = p.skillTimer <= 0
-    ? (g.cfg.key + '技能就绪（按K或点技能）')
+    ? (g.cfg.key + '技能就绪')
     : (g.cfg.key + '技能CD ' + Math.ceil(p.skillTimer) + 's');
 
   document.getElementById('hud').innerHTML = `
     <div class="hud-panel">
-      <div><b>${g.charName}（${g.cfg.orig}）</b>　第${g.chapter}章　金币：${g.coins}　${room.cleared ? '已清房·可走门' : '战斗中·清房开门'}</div>
+      <div><b>${g.charName}（${g.cfg.orig}）</b>　第${g.chapter}章　金币：${g.coins}</div>
       <div class="hud-bars">
         <span>生命</span><div class="bar hp-bar"><i style="width:${(g.hp / g.maxHp) * 100}%"></i></div><span>${Math.ceil(g.hp)}/${g.maxHp}</span>
         <span>护盾</span><div class="bar shield-bar"><i style="width:${(g.shield / g.maxShield) * 100}%"></i></div><span>${Math.ceil(g.shield)}/${g.maxShield}</span>
