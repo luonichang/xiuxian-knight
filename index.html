@@ -157,7 +157,6 @@
     border-radius: 6px; z-index: 5; pointer-events: none;
   }
 
-  /* 摇杆与按钮按屏幕短边自适应缩小 */
   .touch-controls { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
   .joystick-area {
     position: absolute; left: 3.5%; bottom: 5%;
@@ -322,7 +321,7 @@ const ROLES = {
     speed: 215, damage: 5, attackInterval: 0.38, energyCost: 1,
     bulletSpeed: 650, critRate: 0.10,
     skillName: '专注射击（元气骑士·精灵）',
-    skillDesc: '对应精灵。生命6/护盾5/能量200。短蓄力射出强力穿透箭（高暴击高伤害并穿透2个敌人），冷却7秒，技能不耗蓝。',
+    skillDesc: '对应精灵。生命6/护盾5/能量200。短蓄力射出强力穿透箭（高暴击高伤害并穿透3个敌人），冷却7秒，技能不耗蓝。',
     skillCooldown: 7, skillDuration: 0,
     playerImg: 'player_archer.png', portraitImg: 'portrait_archer.png'
   }
@@ -343,9 +342,9 @@ function getImg(src) {
 Object.values(ROLES).forEach(r => { getImg(r.playerImg); getImg(r.portraitImg); });
 
 /* =========================================================
-   二、存档（最多3档，保存地图、掩体破坏状态、房间敌人）
+   二、存档
    ========================================================= */
-const SAVE_KEY = 'xiuxian_soulknight_saves_v3';
+const SAVE_KEY = 'xiuxian_soulknight_saves_v4';
 function getSaves() {
   try {
     const data = JSON.parse(localStorage.getItem(SAVE_KEY));
@@ -433,7 +432,7 @@ function loadSlot(idx) {
 }
 
 /* =========================================================
-   四、地牢生成（连续坐标系 + 实际走廊 + 掩体）
+   四、地牢生成（统一尺寸房间 + 走廊）
    ========================================================= */
 const ROOM_W = 840;
 const ROOM_H = 540;
@@ -533,7 +532,7 @@ skillBtn.addEventListener('touchstart', e => { if (game) triggerSkill(); e.preve
 skillBtn.addEventListener('mousedown', () => { if (game) triggerSkill(); });
 
 /* =========================================================
-   五、房间坐标与生成（含掩体）
+   五、房间坐标与地牢生成
    ========================================================= */
 function roomOrigin(r) {
   return { x: r.gx * CELL_W, y: r.gy * CELL_H };
@@ -548,7 +547,8 @@ function generateDungeon(seed, chapter) {
 
   const startX = 2, startY = 2;
   rooms[keyOf(startX, startY)] = {
-    gx: startX, gy: startY, type: 'start', cleared: true, visited: true, enemies: [], pickups: [], covers: []
+    gx: startX, gy: startY, type: 'start', cleared: true, visited: true,
+    enemies: [], pickups: [], covers: [], _worldInit: false
   };
 
   const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
@@ -567,7 +567,7 @@ function generateDungeon(seed, chapter) {
       if (rooms[k]) continue;
       rooms[k] = {
         gx: nx, gy: ny, type: 'battle', cleared: false, visited: false,
-        enemies: [], pickups: [], covers: []
+        enemies: [], pickups: [], covers: [], _worldInit: false
       };
       frontier.push({ x: nx, y: ny });
       count++;
@@ -591,7 +591,6 @@ function generateDungeon(seed, chapter) {
     nonSpecial[Math.floor(rng() * nonSpecial.length)].type = 'chest';
   }
 
-  // 邻接
   const neighbors = {};
   for (const k in rooms) {
     const r = rooms[k];
@@ -602,7 +601,6 @@ function generateDungeon(seed, chapter) {
     }
   }
 
-  // 初始化每个房间的掩体、宝箱、敌人
   for (const k in rooms) {
     const r = rooms[k];
     r.covers = generateCovers(r, rng);
@@ -620,12 +618,11 @@ function generateDungeon(seed, chapter) {
   return { gridSize, rooms, neighbors, startKey: keyOf(startX, startY), seed };
 }
 
-/* 生成掩体：木箱/石柱，避开四门通道 */
 function generateCovers(room, rng) {
   const covers = [];
   const count = room.type === 'start' ? 0 : randIntRng(rng, 2, 5);
   const cx = ROOM_W / 2, cy = ROOM_H / 2;
-  const safeDoorW = 110;
+  const safeDoorW = 115;
 
   let attempts = 0;
   while (covers.length < count && attempts < 60) {
@@ -633,17 +630,16 @@ function generateCovers(room, rng) {
     const isStone = rng() < 0.45;
     const w = isStone ? 48 : 42;
     const h = isStone ? 48 : 42;
-    const x = WALL + 80 + rng() * (ROOM_W - WALL * 2 - 160);
-    const y = WALL + 80 + rng() * (ROOM_H - WALL * 2 - 160);
+    const x = WALL + 85 + rng() * (ROOM_W - WALL * 2 - 170);
+    const y = WALL + 85 + rng() * (ROOM_H - WALL * 2 - 170);
 
-    // 避开中央出生点和四门通道
     if (Math.hypot(x - cx, y - cy) < 95) continue;
-    if (y > cy - safeDoorW && y < cy + safeDoorW && (x < WALL + 140 || x > ROOM_W - WALL - 140)) continue;
-    if (x > cx - safeDoorW && x < cx + safeDoorW && (y < WALL + 140 || y > ROOM_H - WALL - 140)) continue;
+    if (y > cy - safeDoorW && y < cy + safeDoorW && (x < WALL + 150 || x > ROOM_W - WALL - 150)) continue;
+    if (x > cx - safeDoorW && x < cx + safeDoorW && (y < WALL + 150 || y > ROOM_H - WALL - 150)) continue;
 
     let overlap = false;
     for (const c of covers) {
-      if (Math.abs(x - c.x) < 70 && Math.abs(y - c.y) < 70) { overlap = true; break; }
+      if (Math.abs(x - c.x) < 72 && Math.abs(y - c.y) < 72) { overlap = true; break; }
     }
     if (overlap) continue;
 
@@ -695,7 +691,6 @@ function spawnRoomEnemies(room, chapter, rng, isBossRoom) {
   }
 }
 
-/* 状态序列化 */
 function serializeRoomStates(dungeon) {
   const out = {};
   for (const k in dungeon.rooms) {
@@ -730,6 +725,7 @@ function applyRoomStates(dungeon, states) {
     } else if (st.cleared) {
       r.enemies = [];
     }
+    r._worldInit = true; // 存档内已是世界坐标
   }
 }
 
@@ -803,6 +799,9 @@ function initGameFromData(data) {
   };
 
   setupRoomEntities(curKey);
+  // 初始摄像机定位到玩家
+  game.camX = game.player.x - CW / 2;
+  game.camY = game.player.y - CH / 2;
   updateHUD();
   lastTime = performance.now();
   if (rafId) cancelAnimationFrame(rafId);
@@ -820,7 +819,6 @@ function setupRoomEntities(key) {
   room.visited = true;
   const orig = roomOrigin(room);
 
-  // 将房间敌人、掩体坐标转为世界坐标（如果还是房间局部坐标）
   if (!room._worldInit) {
     room._worldInit = true;
     room.covers.forEach(c => { c.x += orig.x; c.y += orig.y; });
@@ -830,11 +828,8 @@ function setupRoomEntities(key) {
   }
 }
 
-/* 判断世界坐标点位于哪个房间或走廊 */
 function locatePosition(wx, wy) {
   const g = game;
-  const grid = g.dungeon.gridSize;
-  // 检查房间范围
   for (const k in g.dungeon.rooms) {
     const r = g.dungeon.rooms[k];
     const o = roomOrigin(r);
@@ -845,12 +840,8 @@ function locatePosition(wx, wy) {
   return { type: 'corridor' };
 }
 
-/* 判断某点是否被墙/未开门阻挡 */
 function isBlockedAt(wx, wy, radius, forPlayer) {
   const g = game;
-  const grid = g.dungeon.gridSize;
-
-  // 先判断在哪个房间的局部范围（扩大包含走廊）
   let inAnyRoom = null;
   let localX = 0, localY = 0;
   for (const k in g.dungeon.rooms) {
@@ -866,40 +857,34 @@ function isBlockedAt(wx, wy, radius, forPlayer) {
 
   if (inAnyRoom) {
     const { room, orig } = inAnyRoom;
-    // 房间内墙体边界
     const halfDoor = CORRIDOR_W / 2;
     const centerX = ROOM_W / 2, centerY = ROOM_H / 2;
 
-    // 左墙
-    if (localX < WALL) {
-      const inDoor = (localY > centerY - halfDoor && localY < centerY + halfDoor);
+    if (localX < WALL + radius) {
+      const inDoor = (localY > centerY - halfDoor + radius && localY < centerY + halfDoor - radius);
       const nb = (g.dungeon.neighbors[inAnyRoom.key] || []).find(n => n.dir[0] === -1 && n.dir[1] === 0);
       if (!inDoor || !nb) return true;
-      if (forPlayer && !room.cleared) return true; // 未清房锁门
+      if (forPlayer && !room.cleared) return true;
     }
-    // 右墙
-    if (localX > ROOM_W - WALL) {
-      const inDoor = (localY > centerY - halfDoor && localY < centerY + halfDoor);
+    if (localX > ROOM_W - WALL - radius) {
+      const inDoor = (localY > centerY - halfDoor + radius && localY < centerY + halfDoor - radius);
       const nb = (g.dungeon.neighbors[inAnyRoom.key] || []).find(n => n.dir[0] === 1 && n.dir[1] === 0);
       if (!inDoor || !nb) return true;
       if (forPlayer && !room.cleared) return true;
     }
-    // 上墙
-    if (localY < WALL) {
-      const inDoor = (localX > centerX - halfDoor && localX < centerX + halfDoor);
+    if (localY < WALL + radius) {
+      const inDoor = (localX > centerX - halfDoor + radius && localX < centerX + halfDoor - radius);
       const nb = (g.dungeon.neighbors[inAnyRoom.key] || []).find(n => n.dir[0] === 0 && n.dir[1] === -1);
       if (!inDoor || !nb) return true;
       if (forPlayer && !room.cleared) return true;
     }
-    // 下墙
-    if (localY > ROOM_H - WALL) {
-      const inDoor = (localX > centerX - halfDoor && localX < centerX + halfDoor);
+    if (localY > ROOM_H - WALL - radius) {
+      const inDoor = (localX > centerX - halfDoor + radius && localX < centerX + halfDoor - radius);
       const nb = (g.dungeon.neighbors[inAnyRoom.key] || []).find(n => n.dir[0] === 0 && n.dir[1] === 1);
       if (!inDoor || !nb) return true;
       if (forPlayer && !room.cleared) return true;
     }
 
-    // 掩体碰撞
     for (const c of room.covers) {
       if (c.dead) continue;
       if (circleRectCollide(wx, wy, radius, c.x - c.w / 2, c.y - c.h / 2, c.w, c.h)) return true;
@@ -907,8 +892,7 @@ function isBlockedAt(wx, wy, radius, forPlayer) {
     return false;
   }
 
-  // 走廊区域判断
-  // 检查是否在某个房间连接方向的走廊通道内
+  // 走廊区域
   for (const k in g.dungeon.rooms) {
     const r = g.dungeon.rooms[k];
     const o = roomOrigin(r);
@@ -916,36 +900,35 @@ function isBlockedAt(wx, wy, radius, forPlayer) {
       const [dx, dy] = nb.dir;
       if (dx === 1) {
         const cx0 = o.x + ROOM_W, cy0 = o.y + ROOM_H / 2 - CORRIDOR_W / 2;
-        if (wx >= cx0 && wx <= cx0 + CORRIDOR_LEN && wy >= cy0 && wy <= cy0 + CORRIDOR_W) {
-          if (wy < cy0 + 8 || wy > cy0 + CORRIDOR_W - 8) return true;
+        if (wx >= cx0 - 2 && wx <= cx0 + CORRIDOR_LEN + 2 && wy >= cy0 && wy <= cy0 + CORRIDOR_W) {
+          if (wy < cy0 + 8 + radius || wy > cy0 + CORRIDOR_W - 8 - radius) return true;
           return false;
         }
       }
       if (dx === -1) {
         const cx0 = o.x - CORRIDOR_LEN, cy0 = o.y + ROOM_H / 2 - CORRIDOR_W / 2;
-        if (wx >= cx0 && wx <= cx0 + CORRIDOR_LEN && wy >= cy0 && wy <= cy0 + CORRIDOR_W) {
-          if (wy < cy0 + 8 || wy > cy0 + CORRIDOR_W - 8) return true;
+        if (wx >= cx0 - 2 && wx <= cx0 + CORRIDOR_LEN + 2 && wy >= cy0 && wy <= cy0 + CORRIDOR_W) {
+          if (wy < cy0 + 8 + radius || wy > cy0 + CORRIDOR_W - 8 - radius) return true;
           return false;
         }
       }
       if (dy === 1) {
         const cx0 = o.x + ROOM_W / 2 - CORRIDOR_W / 2, cy0 = o.y + ROOM_H;
-        if (wy >= cy0 && wy <= cy0 + CORRIDOR_LEN && wx >= cx0 && wx <= cx0 + CORRIDOR_W) {
-          if (wx < cx0 + 8 || wx > cx0 + CORRIDOR_W - 8) return true;
+        if (wy >= cy0 - 2 && wy <= cy0 + CORRIDOR_LEN + 2 && wx >= cx0 && wx <= cx0 + CORRIDOR_W) {
+          if (wx < cx0 + 8 + radius || wx > cx0 + CORRIDOR_W - 8 - radius) return true;
           return false;
         }
       }
       if (dy === -1) {
         const cx0 = o.x + ROOM_W / 2 - CORRIDOR_W / 2, cy0 = o.y - CORRIDOR_LEN;
-        if (wy >= cy0 && wy <= cy0 + CORRIDOR_LEN && wx >= cx0 && wx <= cx0 + CORRIDOR_W) {
-          if (wx < cx0 + 8 || wx > cx0 + CORRIDOR_W - 8) return true;
+        if (wy >= cy0 - 2 && wy <= cy0 + CORRIDOR_LEN + 2 && wx >= cx0 && wx <= cx0 + CORRIDOR_W) {
+          if (wx < cx0 + 8 + radius || wx > cx0 + CORRIDOR_W - 8 - radius) return true;
           return false;
         }
       }
     }
   }
-
-  return true; // 其他区域默认墙外
+  return true;
 }
 
 function circleRectCollide(cx, cy, cr, rx, ry, rw, rh) {
@@ -989,15 +972,12 @@ function updateGame(dt) {
     mx /= len; my /= len;
     p.dirX = mx; p.dirY = my;
     const sp = g.cfg.speed;
-    // X轴移动碰撞
     const nx = p.x + mx * sp * dt;
     if (!isBlockedAt(nx, p.y, p.r, true)) p.x = nx;
-    // Y轴移动碰撞
     const ny = p.y + my * sp * dt;
     if (!isBlockedAt(p.x, ny, p.r, true)) p.y = ny;
   }
 
-  /* 根据位置更新当前激活房间 */
   const loc = locatePosition(p.x, p.y);
   if (loc.type === 'room' && loc.key !== g.activeRoomKey) {
     g.activeRoomKey = loc.key;
@@ -1005,7 +985,6 @@ function updateGame(dt) {
     g.roomBannerTimer = 1.4;
   }
 
-  /* 护盾回复/无敌帧/技能计时 */
   if (p.invincible > 0) p.invincible -= dt;
   if (g.time - p.lastHitTime > 3 && g.shield < g.maxShield) {
     g.shield = Math.min(g.maxShield, g.shield + 18 * dt);
@@ -1013,12 +992,10 @@ function updateGame(dt) {
   if (p.skillTimer > 0) p.skillTimer -= dt;
   if (p.skillActive > 0) p.skillActive -= dt;
 
-  /* 攻击 */
   p.attackTimer -= dt;
   const wantAttack = keys['j'] || keys[' '] || attackingByTouch;
   if (wantAttack && p.attackTimer <= 0) tryAttack();
 
-  /* 宝箱 */
   const room = getActiveRoom();
   if (room && room.type === 'chest' && room.chest && !room.chest.opened) {
     if (Math.hypot(p.x - room.chest.x, p.y - room.chest.y) < p.r + 28) {
@@ -1030,17 +1007,15 @@ function updateGame(dt) {
     }
   }
 
-  /* 玩家子弹 */
+  // 玩家子弹
   for (let i = g.bullets.length - 1; i >= 0; i--) {
     const b = g.bullets[i];
     b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
     if (b.life <= 0) { g.bullets.splice(i, 1); continue; }
     if (isBlockedAt(b.x, b.y, 3, false)) {
-      // 检查是否击中掩体并可破坏
       tryDamageCoverAt(b.x, b.y, b.damage);
       g.bullets.splice(i, 1); continue;
     }
-
     let hit = false;
     for (const k in g.dungeon.rooms) {
       const r = g.dungeon.rooms[k];
@@ -1058,7 +1033,7 @@ function updateGame(dt) {
     if (hit) g.bullets.splice(i, 1);
   }
 
-  /* 房间怪物更新 */
+  // 当前房间怪物
   const activeRoom = getActiveRoom();
   if (activeRoom && !activeRoom.cleared) {
     for (let i = activeRoom.enemies.length - 1; i >= 0; i--) {
@@ -1082,7 +1057,6 @@ function updateGame(dt) {
           hurtPlayer(e.damage);
         }
       } else if (e.ai === 'ranged' || e.ai === 'spread') {
-        // 保持距离
         const ideal = 180;
         if (dist < ideal - 30) {
           const nx = e.x - dx / dist * e.speed * dt;
@@ -1132,23 +1106,29 @@ function updateGame(dt) {
       }
     }
 
-    /* 清房检测 */
     if (activeRoom.enemies.length === 0 && !activeRoom.cleared) {
       if (activeRoom.type === 'chest' && activeRoom.chest && !activeRoom.chest.opened) {
         // 等开箱
       } else {
         activeRoom.cleared = true;
         if (activeRoom.type === 'portal') {
-          activeRoom.portal = { x: roomOrigin(activeRoom).x + ROOM_W / 2, y: roomOrigin(activeRoom).y + ROOM_H / 2, r: 36 };
+          activeRoom.portal = {
+            x: roomOrigin(activeRoom).x + ROOM_W / 2,
+            y: roomOrigin(activeRoom).y + ROOM_H / 2,
+            r: 36
+          };
         }
       }
     }
   }
 
-  /* Boss房传送门检测 */
   if (activeRoom && activeRoom.type === 'portal' && activeRoom.cleared) {
     if (!activeRoom.portal) {
-      activeRoom.portal = { x: roomOrigin(activeRoom).x + ROOM_W / 2, y: roomOrigin(activeRoom).y + ROOM_H / 2, r: 36 };
+      activeRoom.portal = {
+        x: roomOrigin(activeRoom).x + ROOM_W / 2,
+        y: roomOrigin(activeRoom).y + ROOM_H / 2,
+        r: 36
+      };
     }
     if (Math.hypot(p.x - activeRoom.portal.x, p.y - activeRoom.portal.y) < p.r + activeRoom.portal.r) {
       nextChapter();
@@ -1156,7 +1136,7 @@ function updateGame(dt) {
     }
   }
 
-  /* 敌方子弹 */
+  // 敌弹
   for (let i = g.enemyBullets.length - 1; i >= 0; i--) {
     const b = g.enemyBullets[i];
     b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
@@ -1170,7 +1150,7 @@ function updateGame(dt) {
     }
   }
 
-  /* 拾取物 */
+  // 拾取
   for (let i = g.pickups.length - 1; i >= 0; i--) {
     const pk = g.pickups[i];
     pk.life -= dt;
@@ -1183,7 +1163,6 @@ function updateGame(dt) {
     }
   }
 
-  /* 摄像机平滑跟随 */
   const targetCamX = p.x - CW / 2;
   const targetCamY = p.y - CH / 2;
   g.camX += (targetCamX - g.camX) * Math.min(1, dt * 10);
@@ -1192,7 +1171,6 @@ function updateGame(dt) {
 
 function updateBoss(e, dx, dy, dist, dt, room) {
   const g = game, p = g.player;
-  const orig = roomOrigin(room);
   e.shootTimer -= dt;
   if (e.charging > 0) {
     e.charging -= dt;
@@ -1222,7 +1200,6 @@ function updateBoss(e, dx, dy, dist, dt, room) {
       const ang = base + (Math.PI * 2 / count) * k;
       spawnEnemyBullet(e, ang, 205, e.damage);
     }
-    // 瞄准三连发
     const aim = Math.atan2(dy, dx);
     for (let k = -1; k <= 1; k++) spawnEnemyBullet(e, aim + k * 0.14, 250, e.damage);
   }
@@ -1246,7 +1223,6 @@ function tryDamageCoverAt(wx, wy, dmg) {
       c.hp -= dmg;
       if (c.hp <= 0) {
         c.dead = true;
-        // 掉资源
         game.pickups.push({ x: c.x, y: c.y, type: Math.random() < 0.5 ? 'energy' : 'coin', life: 12 });
       }
       break;
@@ -1254,7 +1230,7 @@ function tryDamageCoverAt(wx, wy, dmg) {
   }
 }
 
-function killEnemy(e, room) {
+function killEnemy(e) {
   const g = game;
   g.pickups.push({ x: e.x, y: e.y, type: 'energy', life: 10 });
   g.pickups.push({ x: e.x + 12, y: e.y, type: 'coin', life: 10 });
@@ -1268,7 +1244,6 @@ function tryAttack() {
   if (g.energy < cfg.energyCost) return;
   g.energy -= cfg.energyCost;
 
-  // 找最近敌人
   let target = null, minD = 9999;
   for (const k in g.dungeon.rooms) {
     const r = g.dungeon.rooms[k];
@@ -1304,7 +1279,6 @@ function triggerSkill() {
   if (cfg.key === '剑修') {
     p.skillActive = cfg.skillDuration;
   } else if (cfg.key === '法修') {
-    // 瞬发连锁闪电：最多3个敌人8伤害+2秒眩晕
     const all = [];
     for (const k in g.dungeon.rooms) {
       for (const e of g.dungeon.rooms[k].enemies) {
@@ -1318,7 +1292,6 @@ function triggerSkill() {
       if (e.hp <= 0) killEnemy(e);
     });
   } else if (cfg.key === '弓箭') {
-    // 专注射击：瞬发强化穿透箭
     let target = null, minD = 9999;
     for (const k in g.dungeon.rooms) {
       for (const e of g.dungeon.rooms[k].enemies) {
@@ -1447,7 +1420,7 @@ function directExit() {
 }
 
 /* =========================================================
-   九、绘制（连续地图+走廊+掩体+简笔人物怪物）
+   九、绘制（修复黑屏/房间完整绘制）
    ========================================================= */
 function drawGame() {
   const g = game;
@@ -1461,18 +1434,17 @@ function drawGame() {
   ctx.save();
   ctx.translate(-camX, -camY);
 
-  // 绘制可见房间与走廊
+  // 1. 先画所有已访问房间完整地板和墙
   for (const k in g.dungeon.rooms) {
     const r = g.dungeon.rooms[k];
-    const o = roomOrigin(r);
-    if (o.x + ROOM_W < camX - 200 || o.x > camX + CW + 200) continue;
-    if (o.y + ROOM_H < camY - 200 || o.y > camY + CH + 200) continue;
     if (!r.visited) continue;
-
-    drawRoom(r, o, g);
+    const o = roomOrigin(r);
+    if (o.x + ROOM_W < camX - 300 || o.x > camX + CW + 300) continue;
+    if (o.y + ROOM_H < camY - 300 || o.y > camY + CH + 300) continue;
+    drawRoomFloorAndWalls(r, o);
   }
 
-  // 走廊
+  // 2. 再画已访问房间之间走廊
   for (const k in g.dungeon.rooms) {
     const r = g.dungeon.rooms[k];
     if (!r.visited) continue;
@@ -1480,9 +1452,19 @@ function drawGame() {
     for (const nb of (g.dungeon.neighbors[k] || [])) {
       const nr = g.dungeon.rooms[nb.key];
       if (!nr.visited) continue;
-      if (r.gx > nr.gx || r.gy > nr.gy) continue; // 只画一次
+      if (r.gx > nr.gx || r.gy > nr.gy) continue;
       drawCorridor(r, nb, o);
     }
+  }
+
+  // 3. 再画房间内物体（门/掩体/宝箱/怪/传送门）
+  for (const k in g.dungeon.rooms) {
+    const r = g.dungeon.rooms[k];
+    if (!r.visited) continue;
+    const o = roomOrigin(r);
+    if (o.x + ROOM_W < camX - 300 || o.x > camX + CW + 300) continue;
+    if (o.y + ROOM_H < camY - 300 || o.y > camY + CH + 300) continue;
+    drawRoomEntities(r, o, g);
   }
 
   // 拾取物
@@ -1509,7 +1491,6 @@ function drawGame() {
 
   ctx.restore();
 
-  // 切房提示
   if (g.roomBannerTimer > 0) {
     const ar = getActiveRoom();
     const label = ar.type === 'portal' ? 'Boss房' : ar.type === 'chest' ? '宝箱房' : ar.type === 'start' ? '起始房' : '战斗房';
@@ -1522,8 +1503,8 @@ function drawGame() {
   }
 }
 
-function drawRoom(r, o, g) {
-  // 地板格砖
+function drawRoomFloorAndWalls(r, o) {
+  // 完整地板
   const tile = 60;
   for (let y = 0; y < ROOM_H; y += tile) {
     for (let x = 0; x < ROOM_W; x += tile) {
@@ -1533,17 +1514,17 @@ function drawRoom(r, o, g) {
     }
   }
 
-  // 墙体
+  // 四边墙体
   ctx.fillStyle = '#2f5e4e';
   ctx.fillRect(o.x, o.y, ROOM_W, WALL);
   ctx.fillRect(o.x, o.y + ROOM_H - WALL, ROOM_W, WALL);
   ctx.fillRect(o.x, o.y, WALL, ROOM_H);
   ctx.fillRect(o.x + ROOM_W - WALL, o.y, WALL, ROOM_H);
 
-  // 四门通道开洞（深色地面通到走廊）
+  // 门洞开口
   const centerX = o.x + ROOM_W / 2, centerY = o.y + ROOM_H / 2;
   const hw = CORRIDOR_W / 2;
-  ctx.fillStyle = '#17343d';
+  ctx.fillStyle = '#1c3b44';
   ctx.fillRect(o.x, centerY - hw, WALL, CORRIDOR_W);
   ctx.fillRect(o.x + ROOM_W - WALL, centerY - hw, WALL, CORRIDOR_W);
   ctx.fillRect(centerX - hw, o.y, CORRIDOR_W, WALL);
@@ -1556,7 +1537,7 @@ function drawRoom(r, o, g) {
     ctx.fillRect(o.x + ROOM_W - WALL, centerY - hw, WALL, CORRIDOR_W);
     ctx.fillRect(centerX - hw, o.y, CORRIDOR_W, WALL);
     ctx.fillRect(centerX - hw, o.y + ROOM_H - WALL, CORRIDOR_W, WALL);
-    // 栅栏线条
+
     ctx.strokeStyle = '#f5b041';
     ctx.lineWidth = 2;
     for (let i = -hw + 16; i < hw; i += 24) {
@@ -1568,7 +1549,9 @@ function drawRoom(r, o, g) {
       ctx.stroke();
     }
   }
+}
 
+function drawRoomEntities(r, o, g) {
   // 掩体
   for (const c of r.covers) {
     if (c.dead) continue;
@@ -1591,7 +1574,6 @@ function drawRoom(r, o, g) {
       ctx.lineTo(c.x + c.w / 2, c.y + c.h / 2);
       ctx.stroke();
     }
-    // 掩体血条
     if (c.hp < c.maxHp) {
       ctx.fillStyle = '#222';
       ctx.fillRect(c.x - c.w / 2, c.y - c.h / 2 - 7, c.w, 4);
@@ -1610,9 +1592,9 @@ function drawRoom(r, o, g) {
     ctx.strokeRect(c.x - 20, c.y - 15, 40, 30);
   }
 
-  // Boss传送门
-  if (r.type === 'portal' && r.cleared && r.portal) {
-    const pt = r.portal;
+  // 传送门
+  if (r.type === 'portal' && r.cleared) {
+    const pt = r.portal || { x: o.x + ROOM_W / 2, y: o.y + ROOM_H / 2, r: 36 };
     ctx.save();
     ctx.translate(pt.x, pt.y);
     ctx.rotate(g.time * 2);
@@ -1628,10 +1610,8 @@ function drawRoom(r, o, g) {
     ctx.beginPath(); ctx.arc(pt.x, pt.y, 13, 0, Math.PI * 2); ctx.fill();
   }
 
-  // 怪物（简单模型）
-  for (const e of r.enemies) {
-    drawEnemy(e, g);
-  }
+  // 怪物
+  for (const e of r.enemies) drawEnemy(e, g);
 }
 
 function drawCorridor(r, nb, o) {
@@ -1653,28 +1633,30 @@ function drawCorridor(r, nb, o) {
   }
 }
 
-/* 简单小人玩家模型（剑/杖/弓区分） */
 function drawPlayer(g, p) {
   const cfg = g.cfg;
   ctx.save();
   if (p.invincible > 0 && Math.floor(g.time * 20) % 2 === 0) ctx.globalAlpha = 0.45;
-  // 阴影
+
   ctx.fillStyle = 'rgba(0,0,0,0.35)';
   ctx.beginPath(); ctx.ellipse(p.x, p.y + 15, 14, 6, 0, 0, Math.PI * 2); ctx.fill();
-  // 身体
+
   ctx.fillStyle = cfg.key === '剑修' ? '#d4a017' : cfg.key === '法修' ? '#4a69bd' : '#27ae60';
   ctx.beginPath(); ctx.arc(p.x, p.y + 2, 12, 0, Math.PI * 2); ctx.fill();
-  // 头
+
   ctx.fillStyle = '#f7dc6f';
   ctx.beginPath(); ctx.arc(p.x, p.y - 11, 8, 0, Math.PI * 2); ctx.fill();
-  // 眼睛
+
   ctx.fillStyle = '#111';
-  ctx.beginPath(); ctx.arc(p.x - 3, p.y - 12, 1.6, 0, Math.PI * 2); ctx.arc(p.x + 3, p.y - 12, 1.6, 0, Math.PI * 2); ctx.fill();
-  // 武器
-  ctx.strokeStyle = '#fff';
-  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(p.x - 3, p.y - 12, 1.6, 0, Math.PI * 2);
+  ctx.arc(p.x + 3, p.y - 12, 1.6, 0, Math.PI * 2);
+  ctx.fill();
+
   const ang = Math.atan2(p.dirY, p.dirX);
   const wx = p.x + Math.cos(ang) * 15, wy = p.y + Math.sin(ang) * 15;
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(p.x, p.y + 2);
   ctx.lineTo(wx, wy);
@@ -1688,7 +1670,6 @@ function drawPlayer(g, p) {
   ctx.restore();
 }
 
-/* 简单怪物模型 */
 function drawEnemy(e, g) {
   ctx.save();
   ctx.fillStyle = 'rgba(0,0,0,0.3)';
@@ -1706,7 +1687,7 @@ function drawEnemy(e, g) {
     ctx.fillStyle = e.hitFlash > 0 ? '#fff' : (colorMap[e.ai] || '#c0392b');
     ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#111'; ctx.lineWidth = 1.5; ctx.stroke();
-    // 眼睛
+
     ctx.fillStyle = '#fff';
     ctx.beginPath();
     ctx.arc(e.x - 4, e.y - 2, 2.5, 0, Math.PI * 2);
@@ -1732,7 +1713,6 @@ function drawEnemy(e, g) {
   ctx.restore();
 }
 
-/* 右上角小地图 */
 function drawMinimap() {
   const g = game;
   if (!g) return;
@@ -1751,7 +1731,6 @@ function drawMinimap() {
   const offY = (112 - totalH) / 2;
   const posOf = r => ({ x: offX + (r.gx - minX) * (cellW + gap), y: offY + (r.gy - minY) * (cellH + gap) });
 
-  // 走廊连线
   for (const k in g.dungeon.rooms) {
     const r = g.dungeon.rooms[k];
     if (!r.visited) continue;
@@ -1786,7 +1765,6 @@ function drawMinimap() {
   }
 }
 
-/* HUD */
 function updateHUD() {
   const g = game;
   if (!g) return;
