@@ -33,7 +33,6 @@
   .screen { position: absolute; inset: 0; display: none; background: #f7f2e4; }
   .screen.active { display: block; }
 
-  /* 主页 */
   #screen-home { background: radial-gradient(circle at 50% 45%, #fbf8ef 0%, #ece2cc 100%); }
   .home-author { position: absolute; top: 16px; left: 20px; font-size: clamp(12px, 1.8vw, 17px); color: #5a4c3c; letter-spacing: 2px; }
   .home-center {
@@ -63,7 +62,6 @@
     font-size: 19px; font-weight: bold; cursor: pointer; z-index: 10;
   }
 
-  /* 角色详情 */
   .detail-tabs { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 16px; }
   .detail-tabs span {
     padding: 5px 16px; font-size: clamp(13px, 2vw, 19px);
@@ -84,7 +82,6 @@
     font-size: clamp(11px, 1.6vw, 15px); line-height: 1.55;
   }
 
-  /* 选角色 */
   .select-header {
     position: absolute; top: 9px; left: 50%; transform: translateX(-50%);
     font-size: clamp(11px, 1.5vw, 14px); color: #6b5c4b;
@@ -106,7 +103,6 @@
     padding: 1px 8px; border-radius: 4px; border: 1px solid #4a3f35; font-weight: bold;
   }
 
-  /* 存档 */
   .saves-title { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); font-size: clamp(15px, 2.3vw, 22px); font-weight: bold; }
   .saves-list { position: absolute; left: 10%; right: 10%; top: 18%; bottom: 8%; display: flex; flex-direction: column; gap: 10px; }
   .save-slot {
@@ -121,7 +117,6 @@
   }
   .save-slot button.del { background: #f5d5d0; }
 
-  /* 游戏内 */
   #screen-game { background: #0a1217; }
   #gameCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
@@ -214,7 +209,6 @@
 </div>
 
 <div id="app">
-  <!-- 主页 -->
   <div id="screen-home" class="screen active">
     <div class="home-author">作者：洛霓裳</div>
     <div class="home-center">
@@ -226,7 +220,6 @@
     <div class="home-fullscreen" onclick="toggleFullscreen()">全屏</div>
   </div>
 
-  <!-- 角色详情 -->
   <div id="screen-role-detail" class="screen">
     <div class="back-btn" onclick="showScreen('screen-home')">←</div>
     <div class="detail-tabs" id="detailTabs">
@@ -238,21 +231,18 @@
     <div class="detail-skill" id="detailSkillBox"></div>
   </div>
 
-  <!-- 选角色 -->
   <div id="screen-char-select" class="screen">
     <div class="back-btn" onclick="showScreen('screen-home')">←</div>
     <div class="select-header">点击角色直接开始游戏（3×3格前3个启用）</div>
     <div class="char-grid" id="charGrid"></div>
   </div>
 
-  <!-- 存档选择 -->
   <div id="screen-saves" class="screen">
     <div class="back-btn" onclick="showScreen('screen-home')">←</div>
     <div class="saves-title">选择存档（最多3个）</div>
     <div class="saves-list" id="savesList"></div>
   </div>
 
-  <!-- 游戏内 -->
   <div id="screen-game" class="screen">
     <canvas id="gameCanvas"></canvas>
     <div class="hud" id="hud"></div>
@@ -342,7 +332,7 @@ Object.values(ROLES).forEach(r => { getImg(r.playerImg); getImg(r.portraitImg); 
 /* =========================================================
    二、存档系统
    ========================================================= */
-const SAVE_KEY = 'xiuxian_soulknight_map_v1';
+const SAVE_KEY = 'xiuxian_soulknight_map_v2';
 function getSaves() {
   try {
     const data = JSON.parse(localStorage.getItem(SAVE_KEY));
@@ -429,7 +419,7 @@ function loadSlot(idx) {
 }
 
 /* =========================================================
-   四、地图几何参数（参考元气骑士：逻辑格 + 房间尺寸不同 + 走廊）
+   四、地图几何参数
    ========================================================= */
 const ROOM_W = 680;
 const ROOM_H = 460;
@@ -439,9 +429,9 @@ const WALL = 36;
 const CORR_GAP = 160;
 const CORR_INNER_W = 84;
 const CORR_WALL = 14;
-const CORR_OUTER_W = CORR_INNER_W + CORR_WALL * 2; // 112
-const CELL_W = ROOM_W + CORR_GAP; // 840
-const CELL_H = ROOM_H + CORR_GAP; // 620
+const CORR_OUTER_W = CORR_INNER_W + CORR_WALL * 2;
+const CELL_W = ROOM_W + CORR_GAP;
+const CELL_H = ROOM_H + CORR_GAP;
 
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
@@ -478,7 +468,6 @@ let game = null;
 let lastTime = 0;
 let rafId = null;
 
-/* 输入 */
 const keys = {};
 let joystickVec = { x: 0, y: 0 };
 let attackingByTouch = false;
@@ -546,7 +535,7 @@ function computeRoomRect(r) {
 function generateDungeon(seed, chapter) {
   const rng = mulberry32(seed);
   const gridSize = 5;
-  const targetCount = 8 + Math.min(chapter - 1, 2) * 2; // 8~12房
+  const targetCount = 8 + Math.min(chapter - 1, 2) * 2;
   const rooms = {};
   const keyOf = (x, y) => `${x},${y}`;
 
@@ -576,7 +565,6 @@ function generateDungeon(seed, chapter) {
       if (nx < 0 || ny < 0 || nx >= gridSize || ny >= gridSize) continue;
       const k = keyOf(nx, ny);
       if (rooms[k]) continue;
-      // 禁止生成起始房其他方向的邻居，保证起始房只有右侧1门
       if (nx === startX && ny === startY) continue;
       if (nx === startX && Math.abs(ny - startY) === 1) continue;
       rooms[k] = {
@@ -591,7 +579,6 @@ function generateDungeon(seed, chapter) {
     if (!added) frontier.splice(idx, 1);
   }
 
-  // 邻接表（起始房强制只连右侧第一怪房）
   const neighbors = {};
   const startKey = keyOf(startX, startY);
   const firstKey = keyOf(firstX, firstY);
@@ -615,7 +602,6 @@ function generateDungeon(seed, chapter) {
     }
   }
 
-  // 选择最远房间作为传送门最终房
   let farthestKey = firstKey, maxDist = -1;
   for (const k in rooms) {
     if (k === startKey || k === firstKey) continue;
@@ -628,7 +614,6 @@ function generateDungeon(seed, chapter) {
     rooms[farthestKey].isCombat = true;
   }
 
-  // 随机选一个分支作为宝箱房（非战斗锁门）
   const chestCandidates = Object.keys(rooms).filter(k =>
     k !== startKey && k !== firstKey && rooms[k].type === 'battle'
   );
@@ -639,7 +624,6 @@ function generateDungeon(seed, chapter) {
     rooms[ck].cleared = true;
   }
 
-  // 初始化房间矩形与内容（统一世界坐标）
   for (const k in rooms) {
     const r = rooms[k];
     r.rect = computeRoomRect(r);
@@ -657,7 +641,6 @@ function generateDungeon(seed, chapter) {
     }
   }
 
-  // 生成走廊（连接不同尺寸房间，长度自动变化）
   const corridors = [];
   const done = new Set();
   for (const k in rooms) {
@@ -718,7 +701,6 @@ function generateCovers(room, rng) {
     const x = ix1 + rng() * Math.max(10, ix2 - ix1);
     const y = iy1 + rng() * Math.max(10, iy2 - iy1);
 
-    // 避开中心、四门通道
     if (Math.hypot(x - R.cx, y - R.cy) < 85) continue;
     if (Math.abs(y - R.cy) < CORR_INNER_W / 2 + 38 && (x < R.x + WALL + 125 || x > R.x + R.w - WALL - 125)) continue;
     if (Math.abs(x - R.cx) < CORR_INNER_W / 2 + 38 && (y < R.y + WALL + 125 || y > R.y + R.h - WALL - 125)) continue;
@@ -754,7 +736,6 @@ function spawnRoomEnemies(room, chapter, rng, isPortalRoom) {
       shootTimer: 1.0, chargeTimer: 3.2, charging: 0, chargeVx: 0, chargeVy: 0,
       stun: 0, hitFlash: 0
     });
-    // 附带2个护卫怪
     const hpRange = chapter === 1 ? [8, 16] : chapter === 2 ? [16, 28] : [24, 40];
     const dmgRange = chapter === 1 ? [1, 2] : chapter === 2 ? [2, 3] : [3, 4];
     for (let i = 0; i < 2; i++) {
@@ -797,7 +778,6 @@ function spawnRoomEnemies(room, chapter, rng, isPortalRoom) {
   }
 }
 
-/* 序列化/还原房间状态 */
 function serializeRoomStates(dungeon) {
   const out = {};
   for (const k in dungeon.rooms) {
@@ -807,7 +787,6 @@ function serializeRoomStates(dungeon) {
       visited: r.visited,
       revealed: r.revealed,
       chestOpened: r.chest ? !!r.chest.opened : false,
-      portalActive: !!(r.type === 'portal' && r.cleared),
       covers: r.covers.map(c => ({ x: c.x, y: c.y, w: c.w, h: c.h, type: c.type, hp: c.hp, maxHp: c.maxHp, dead: c.dead })),
       enemies: r.enemies.map(e => ({
         x: e.x, y: e.y, r: e.r, hp: e.hp, maxHp: e.maxHp, damage: e.damage,
@@ -886,7 +865,7 @@ function initGameFromData(data) {
     dungeon,
     curKey,
     activeRoomKey: curKey,
-    lockedRoomKey: (curRoom.isCombat && !curRoom.cleared) ? curKey : null,
+    lockedRoomKey: null,
     hp: data.hp, maxHp: data.maxHp || cfg.hp,
     shield: data.shield, maxShield: data.maxShield || cfg.shield,
     energy: data.energy, maxEnergy: data.maxEnergy || cfg.energy,
@@ -915,7 +894,6 @@ function initGameFromData(data) {
     floorFade: 0
   };
 
-  // 揭示当前房间的邻居
   for (const nb of (dungeon.neighbors[curKey] || [])) {
     dungeon.rooms[nb.key].revealed = true;
   }
@@ -930,7 +908,7 @@ function getRoomByKey(key) { return game ? game.dungeon.rooms[key] : null; }
 function getActiveRoom() { return getRoomByKey(game.activeRoomKey); }
 
 /* =========================================================
-   七、无死区碰撞（房间内部 ∪ 门洞走廊带，重叠衔接）
+   七、无死区碰撞（修复卡门）
    ========================================================= */
 function circleRectCollide(cx, cy, cr, rx, ry, rw, rh) {
   const nx = clamp(cx, rx, rx + rw);
@@ -950,37 +928,39 @@ function canWalk(x, y, r, forPlayer) {
   const g = game;
   const d = g.dungeon;
 
-  // 1. 玩家已进入未清战斗房并被锁在房内：只能在当前房间内部活动
+  // 已完全进入未清战斗房并锁门：限制在房内
   if (forPlayer && g.lockedRoomKey) {
     const lr = d.rooms[g.lockedRoomKey];
     if (lr && lr.isCombat && !lr.cleared) {
       const R = lr.rect;
-      const inInner = x >= R.x + WALL + r && x <= R.x + R.w - WALL - r &&
-                      y >= R.y + WALL + r && y <= R.y + R.h - WALL - r;
+      const tol = 0.5;
+      const inInner =
+        x >= R.x + WALL + r - tol && x <= R.x + R.w - WALL - r + tol &&
+        y >= R.y + WALL + r - tol && y <= R.y + R.h - WALL - r + tol;
       if (!inInner) return false;
       return !hitsCover(lr, x, y, r);
     }
   }
 
-  // 2. 检查是否在某个房间内部
+  // 房间内部
   for (const k in d.rooms) {
     const room = d.rooms[k];
     const R = room.rect;
-    const inInner = x >= R.x + WALL + r && x <= R.x + R.w - WALL - r &&
-                    y >= R.y + WALL + r && y <= R.y + R.h - WALL - r;
+    const inInner =
+      x >= R.x + WALL + r && x <= R.x + R.w - WALL - r &&
+      y >= R.y + WALL + r && y <= R.y + R.h - WALL - r;
     if (inInner) {
       if (hitsCover(room, x, y, r)) return false;
       return true;
     }
   }
 
-  // 3. 检查是否在门洞/走廊可通行带（与房间内部有重叠，无缝）
+  // 门洞/走廊可通行带
   const halfInner = CORR_INNER_W / 2;
   for (const c of d.corridors) {
     const ra = d.rooms[c.a], rb = d.rooms[c.b];
     if (!ra || !rb) continue;
 
-    // 非玩家（子弹/怪物）不能穿过未清战斗房的锁门
     if (!forPlayer) {
       if ((ra.isCombat && !ra.cleared) || (rb.isCombat && !rb.cleared)) continue;
     }
@@ -1017,7 +997,7 @@ function findRoomAt(x, y) {
 }
 
 /* =========================================================
-   八、主循环与更新
+   八、主循环
    ========================================================= */
 function loop(now) {
   const dt = Math.min((now - lastTime) / 1000, 0.05);
@@ -1060,7 +1040,7 @@ function updateGame(dt) {
     if (canWalk(p.x, ny, p.r, true)) p.y = ny;
   }
 
-  /* 房间激活、揭示邻居、锁门判定 */
+  /* 房间激活与锁门（关键修复：完全进入内部才锁门） */
   const inside = findRoomAt(p.x, p.y);
   if (inside) {
     if (inside.key !== g.activeRoomKey) {
@@ -1073,14 +1053,20 @@ function updateGame(dt) {
         g.dungeon.rooms[nb.key].revealed = true;
       }
     }
-    if (inside.room.isCombat && !inside.room.cleared) {
+
+    const R = inside.room.rect;
+    const margin = p.r + 3;
+    const fullyIn =
+      p.x >= R.x + WALL + margin && p.x <= R.x + R.w - WALL - margin &&
+      p.y >= R.y + WALL + margin && p.y <= R.y + R.h - WALL - margin;
+
+    if (inside.room.isCombat && !inside.room.cleared && fullyIn) {
       g.lockedRoomKey = inside.key;
-    } else if (g.lockedRoomKey === inside.key) {
+    } else if (g.lockedRoomKey === inside.key && inside.room.cleared) {
       g.lockedRoomKey = null;
     }
   }
 
-  /* 无敌帧/护盾回复/技能计时 */
   if (p.invincible > 0) p.invincible -= dt;
   if (g.time - p.lastHitTime > 3 && g.shield < g.maxShield) {
     g.shield = Math.min(g.maxShield, g.shield + 18 * dt);
@@ -1088,14 +1074,12 @@ function updateGame(dt) {
   if (p.skillTimer > 0) p.skillTimer -= dt;
   if (p.skillActive > 0) p.skillActive -= dt;
 
-  /* 攻击 */
   p.attackTimer -= dt;
   const wantAttack = keys['j'] || keys[' '] || attackingByTouch;
   if (wantAttack && p.attackTimer <= 0) tryAttack();
 
   const activeRoom = getActiveRoom();
 
-  /* 宝箱房交互 */
   if (activeRoom && activeRoom.type === 'chest' && activeRoom.chest && !activeRoom.chest.opened) {
     if (Math.hypot(p.x - activeRoom.chest.x, p.y - activeRoom.chest.y) < p.r + 28) {
       activeRoom.chest.opened = true;
@@ -1133,7 +1117,7 @@ function updateGame(dt) {
     if (hit) g.bullets.splice(i, 1);
   }
 
-  /* 当前房间怪物更新 */
+  /* 当前房间怪物 */
   if (activeRoom && !activeRoom.cleared) {
     for (let i = activeRoom.enemies.length - 1; i >= 0; i--) {
       const e = activeRoom.enemies[i];
@@ -1205,7 +1189,6 @@ function updateGame(dt) {
       }
     }
 
-    /* 清房检测 */
     if (activeRoom.enemies.length === 0 && !activeRoom.cleared) {
       activeRoom.cleared = true;
       if (g.lockedRoomKey === g.activeRoomKey) g.lockedRoomKey = null;
@@ -1217,7 +1200,6 @@ function updateGame(dt) {
     }
   }
 
-  /* 传送门倒计时与进入下一层 */
   if (activeRoom && activeRoom.type === 'portal' && activeRoom.cleared && activeRoom.portal) {
     if (activeRoom.portalTimer > 0) activeRoom.portalTimer -= dt;
     if (activeRoom.portalTimer <= 0) {
@@ -1255,7 +1237,6 @@ function updateGame(dt) {
     }
   }
 
-  /* 摄像机平滑跟随 */
   const targetCamX = p.x - CW / 2;
   const targetCamY = p.y - CH / 2;
   g.camX += (targetCamX - g.camX) * Math.min(1, dt * 10);
@@ -1420,7 +1401,6 @@ function hurtPlayer(dmg) {
   if (g.hp <= 0) { g.hp = 0; gameOver(false); }
 }
 
-/* 传送到下一层 */
 function nextFloor() {
   const g = game;
   if (g.chapter >= 3) { gameOver(true); return; }
@@ -1526,7 +1506,7 @@ function directExit() {
 }
 
 /* =========================================================
-   十、绘制（房间/走廊/门/掩体/传送门/简单模型/小地图）
+   十、绘制
    ========================================================= */
 function drawGame() {
   const g = game;
@@ -1542,7 +1522,6 @@ function drawGame() {
 
   const d = g.dungeon;
 
-  // 1. 走廊（任一端已访问或已揭示则绘制）
   for (const c of d.corridors) {
     const ra = d.rooms[c.a], rb = d.rooms[c.b];
     if (!ra || !rb) continue;
@@ -1550,14 +1529,12 @@ function drawGame() {
     drawCorridor(c);
   }
 
-  // 2. 房间（已访问亮色，仅揭示暗色）
   for (const k in d.rooms) {
     const r = d.rooms[k];
     if (!r.visited && !r.revealed) continue;
     drawRoom(r, g, r.visited ? 1 : 0.5);
   }
 
-  // 3. 拾取物
   for (const pk of g.pickups) {
     if (pk.x < camX - 40 || pk.x > camX + CW + 40 || pk.y < camY - 40 || pk.y > camY + CH + 40) continue;
     ctx.beginPath();
@@ -1566,7 +1543,6 @@ function drawGame() {
     ctx.fill();
   }
 
-  // 4. 子弹
   ctx.fillStyle = '#ffe680';
   for (const b of g.bullets) {
     ctx.beginPath(); ctx.arc(b.x, b.y, 4.5, 0, Math.PI * 2); ctx.fill();
@@ -1576,12 +1552,10 @@ function drawGame() {
     ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
   }
 
-  // 5. 玩家
   drawPlayer(g, g.player);
 
   ctx.restore();
 
-  // 切换/提示横幅
   if (g.roomBannerTimer > 0) {
     const ar = getActiveRoom();
     let label = '战斗房：清完怪物开门';
@@ -1609,14 +1583,11 @@ function drawCorridor(c) {
   if (c.horizontal) {
     const x = c.x1, w = Math.max(0, c.x2 - c.x1);
     const yInner = c.cy - CORR_INNER_W / 2;
-    const yOuter = c.cy - CORR_OUTER_W / 2;
 
-    // 走廊外侧墙
     ctx.fillStyle = '#2b5748';
     ctx.fillRect(x, c.y1, w, CORR_WALL);
     ctx.fillRect(x, c.y2 - CORR_WALL, w, CORR_WALL);
 
-    // 走廊地板
     for (let tx = 0; tx < w; tx += tile) {
       for (let ty = 0; ty < CORR_INNER_W; ty += tile) {
         const cx = Math.floor((x + tx) / tile), cy = Math.floor((yInner + ty) / tile);
@@ -1647,7 +1618,6 @@ function drawRoom(r, g, alpha) {
   ctx.save();
   ctx.globalAlpha = alpha;
 
-  // 地板
   const tile = 52;
   for (let y = 0; y < R.h; y += tile) {
     for (let x = 0; x < R.w; x += tile) {
@@ -1657,14 +1627,12 @@ function drawRoom(r, g, alpha) {
     }
   }
 
-  // 四面墙体
   ctx.fillStyle = '#2f5e4e';
   ctx.fillRect(R.x, R.y, R.w, WALL);
   ctx.fillRect(R.x, R.y + R.h - WALL, R.w, WALL);
   ctx.fillRect(R.x, R.y, WALL, R.h);
   ctx.fillRect(R.x + R.w - WALL, R.y, WALL, R.h);
 
-  // 墙砖纹
   ctx.fillStyle = '#3c7561';
   for (let x = 4; x < R.w - 20; x += 42) {
     ctx.fillRect(R.x + x, R.y + 6, 30, WALL - 12);
@@ -1675,7 +1643,6 @@ function drawRoom(r, g, alpha) {
     ctx.fillRect(R.x + R.w - WALL + 6, R.y + y, WALL - 12, 30);
   }
 
-  // 门洞与锁门
   const roomKey = Object.keys(g.dungeon.rooms).find(k => g.dungeon.rooms[k] === r);
   const nbs = g.dungeon.neighbors[roomKey] || [];
   const halfInner = CORR_INNER_W / 2;
@@ -1689,7 +1656,6 @@ function drawRoom(r, g, alpha) {
     else if (dy === -1) drawDoorway(R.cx - halfInner, R.y, CORR_INNER_W, WALL, locked, false);
   }
 
-  // 掩体
   for (const c of r.covers) {
     if (c.dead) continue;
     if (c.type === 'stone') {
@@ -1719,7 +1685,6 @@ function drawRoom(r, g, alpha) {
     }
   }
 
-  // 宝箱
   if (r.type === 'chest' && r.chest) {
     const c = r.chest;
     ctx.fillStyle = c.opened ? '#7f8c8d' : '#d4a017';
@@ -1732,20 +1697,17 @@ function drawRoom(r, g, alpha) {
     ctx.fillText(c.opened ? '已开' : '宝箱', c.x, c.y + 3);
   }
 
-  // 传送门（最终房清怪后出现）
   if (r.type === 'portal' && r.cleared) {
     const pt = r.portal || { x: R.cx, y: R.cy, r: 42 };
     drawPortal(pt, g.time);
   }
 
-  // 怪物
   for (const e of r.enemies) drawEnemy(e, g);
 
   ctx.restore();
 }
 
 function drawDoorway(x, y, w, h, locked, horizontal) {
-  // 门洞地板色
   ctx.fillStyle = '#1a3a44';
   ctx.fillRect(x, y, w, h);
   ctx.strokeStyle = '#0e2026';
@@ -1868,7 +1830,6 @@ function drawEnemy(e, g) {
   ctx.restore();
 }
 
-/* 右上角小地图 */
 function drawMinimap() {
   const g = game;
   if (!g) return;
@@ -1887,7 +1848,6 @@ function drawMinimap() {
   const offY = (112 - totalH) / 2;
   const posOf = r => ({ x: offX + (r.gx - minX) * (cellW + gap), y: offY + (r.gy - minY) * (cellH + gap) });
 
-  // 走廊连线
   for (const k in g.dungeon.rooms) {
     const r = g.dungeon.rooms[k];
     if (!r.visited && !r.revealed) continue;
